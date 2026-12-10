@@ -154,8 +154,15 @@ def has_demo_data() -> bool:
     return any(scalar(f"SELECT COUNT(*) FROM {t} WHERE is_demo = 1") for t in DATA_TABLES)
 
 
-def clear_demo_data() -> None:
-    with connect() as conn:
-        # Sales reference customers, so delete them first.
-        for table in ["sales", "daily_log", "bed_log", "cash_movements", "owner_hours", "customers", "flocks"]:
-            conn.execute(f"DELETE FROM {table} WHERE is_demo = 1")
+def clear_demo_data(conn: Optional[sqlite3.Connection] = None) -> None:
+    if conn is None:
+        with connect() as transaction:
+            clear_demo_data(transaction)
+        return
+    for table in ["sales", "daily_log", "bed_log", "cash_movements", "owner_hours"]:
+        conn.execute(f"DELETE FROM {table} WHERE is_demo = 1")
+    # A real sale or daily observation may reference a sample customer or flock.
+    conn.execute("""DELETE FROM customers WHERE is_demo = 1 AND NOT EXISTS
+                    (SELECT 1 FROM sales WHERE customer_id = customers.id)""")
+    conn.execute("""DELETE FROM flocks WHERE is_demo = 1 AND NOT EXISTS
+                    (SELECT 1 FROM daily_log WHERE module = flocks.module)""")

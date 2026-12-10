@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from pathlib import Path
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
 PAGES = ["views/registro.py", "views/tablero.py", "views/huertas.py", "views/ventas.py",
-         "views/caja.py", "views/reporte.py", "views/ajustes.py"]
+         "views/caja.py", "views/reporte.py", "views/ajustes.py", "views/planeacion.py"]
 
 
 @pytest.fixture(autouse=True)
@@ -17,7 +18,7 @@ def temp_db(tmp_path, monkeypatch):
 
 
 def run(page=None):
-    at = AppTest.from_file("app.py", default_timeout=30)
+    at = AppTest.from_file(Path(__file__).resolve().parents[1] / "app.py", default_timeout=30)
     at.run()
     if page:
         at.switch_page(page)

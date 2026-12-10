@@ -22,6 +22,7 @@ pages = {
         st.Page("views/ventas.py", title="Clientes y ventas", icon="🧺"),
         st.Page("views/caja.py", title="Caja", icon="💵"),
         st.Page("views/reporte.py", title="Reporte mensual", icon="📄"),
+        st.Page("views/planeacion.py", title="Planeación de escenarios", icon="📈"),
     ],
     "Configuración": [
         st.Page("views/ajustes.py", title="Plan y ajustes", icon="⚙️"),

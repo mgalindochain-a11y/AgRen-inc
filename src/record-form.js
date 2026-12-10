@@ -29,23 +29,36 @@ export function openForm(title, fields, buttonText, onSubmit) {
   for (const select of form.querySelectorAll('label > select')) {
     select.setAttribute('aria-label', select.parentElement.firstChild.textContent.trim())
   }
-  form.onsubmit = event => {
+  let saving = false
+  dialog.addEventListener('cancel', event => { if (saving) event.preventDefault() })
+  form.onsubmit = async event => {
     event.preventDefault()
+    if (saving) return
     for (const input of form.querySelectorAll('input[type="text"], textarea')) input.value = input.value.trim()
     if (!form.reportValidity()) return
     const message = form.querySelector('.op-error')
+    const controls = form.querySelectorAll('button')
+    const submit = form.querySelector('[type="submit"]')
+    saving = true
+    message.hidden = true
+    controls.forEach(control => { control.disabled = true })
+    let stale = false
     try {
-      const saved = onSubmit(new FormData(form))
+      const saved = await onSubmit(new FormData(form))
       if (saved === false) {
-        form.querySelector('[type="submit"]').disabled = true
+        stale = true
         message.textContent = 'Close this form and reopen the latest record before trying again.'
         message.hidden = false
         return
       }
       dialog.close()
-    } catch {
-      message.textContent = 'Could not save these changes. Please try again.'
+    } catch (error) {
+      message.textContent = error.message || 'Could not save these changes. Please try again.'
       message.hidden = false
+    } finally {
+      saving = false
+      controls.forEach(control => { control.disabled = false })
+      submit.disabled = stale
     }
   }
   dialog.showModal()

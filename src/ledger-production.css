@@ -1,0 +1,51 @@
+.prod-filter { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: .8rem; }
+.prod-filter select { padding: 7px 9px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--paper); }
+.prod-flocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px,100%), 1fr)); gap: 10px; }
+.prod-flocks article { display: flex; gap: 9px; align-items: center; padding: 13px 15px; border: 1px solid var(--line); background: #f5f7ed; border-radius: 8px; }
+.prod-flocks strong { font-size: .92rem; overflow-wrap: anywhere; }
+.prod-flocks p, .prod-flock-count small, .prod-flock-count span { color: var(--muted); font-size: .73rem; line-height: 1.35; margin: 3px 0 0; }
+.prod-dot { width: 7px; height: 7px; border-radius: 50%; background: #809a6e; flex: 0 0 7px; }
+.prod-flock-count { margin-left: auto; text-align: right; flex-shrink: 0; }
+.prod-flock-count b { font: 400 1.6rem/1 var(--serif); letter-spacing: -.04em; display: block; }
+.prod-flock-count small, .prod-flock-count span { display: block; }
+.prod-missing { background: #f8f3e6; border: 1px solid #e5d9bd; border-radius: 8px; padding: 10px 13px; color: #695b3a; font-size: .83rem; margin-block: 15px; }
+.prod-missing summary { cursor: pointer; }
+.prod-missing > div { padding-top: 9px; }
+.prod-day-links { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 4px; }
+.prod-day-links button { border: 0; padding: 1px 0; color: inherit; font: inherit; background: none; text-decoration: underline; }
+.prod-form-status, .prod-map-note { font-size: .8rem; color: var(--muted); margin: 0; }
+.prod-map-note { margin: 0 0 12px; }
+.prod-bed-map { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 7px; }
+.prod-bed { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; gap: 4px; min-width: 0; border: 1px solid #d3ddc6; border-left: 4px solid #85966b; border-radius: 6px; padding: 9px 8px; background: #f2f5e8; }
+.prod-bed.harvest { background: #f8efdb; border-color: #e5d3ad; border-left-color: #b78b42; }
+.prod-bed.planting { background: #eaf2dd; border-left-color: #60854e; }
+.prod-bed.water { background: #edf2ec; border-left-color: #78978f; }
+.prod-bed.idle { background: #fbfaf5; border-color: #e3e4d8; border-left-color: #d8ddcf; }
+.prod-bed:hover, .prod-bed[aria-pressed=true] { border-color: #527151; }
+.prod-bed[aria-pressed=true] { background: #dae7d3; }
+.prod-bed-no { font: 400 1.15rem/1.1 var(--serif); letter-spacing: -.025em; }
+.prod-bed-crop { color: #576350; font-size: .7rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prod-bed-checks { padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; }
+.prod-bed-checks legend { color: var(--ink); font-size: .8rem; }
+.prod-bed-checks > div { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 6px; }
+.prod-bed-checks label { display: inline-flex; align-items: center; justify-content: center; flex-direction: row; gap: 3px; font-size: .77rem; }
+.prod-bed-checks label input { width: auto; min-height: 0; padding: 0; margin: 0; accent-color: var(--green); }
+.prod-pagination, .prod-legend { display: flex; gap: 8px; align-items: center; }
+.prod-pagination { margin-top: 12px; }
+.prod-pagination span { margin-right: auto; color: var(--muted); font-size: .8rem; }
+.prod-pagination button:disabled { opacity: .5; cursor: default; }
+.prod-legend { margin-bottom: 9px; gap: 16px; color: var(--muted); font-size: .77rem; }
+.prod-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.prod-legend i { width: 18px; border-top: 2px solid #3c7048; }
+.prod-legend span + span i { border-color: #b58d49; border-top-style: dashed; }
+.prod-chart { width: 100%; height: auto; max-height: 250px; display: block; }
+.prod-chart text { font: 11px 'DM Sans', sans-serif; fill: #63715f; }
+.prod-chart polyline { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+@media (max-width: 760px) {
+  .prod-bed-map { grid-template-columns: repeat(4, minmax(0,1fr)); }
+}
+@media (max-width: 480px) {
+  .prod-bed-map { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .prod-bed-checks > div { grid-template-columns: repeat(6, minmax(0,1fr)); }
+  .prod-chart text { font-size: 16px; }
+}

@@ -55,8 +55,8 @@ function typeLabel(kind) {
   return kind === 'investor' ? 'Investor' : 'Client'
 }
 
-function pageHeading(title, action, extra = '') {
-  return `<header class="op-page-head"><h1 class="page-heading">${title}</h1>
+function pageHeading(title, action, extra = '', tag = 'h1') {
+  return `<header class="op-page-head"><${tag} class="page-heading">${title}</${tag}>
     <div class="op-actions">${extra}<button class="primary-btn" type="button" data-action="new"><span aria-hidden="true">＋</span> ${action}</button></div></header>`
 }
 
@@ -120,7 +120,7 @@ export function renderOperations(root, ctx) {
     .sort((a, b) => b.date.localeCompare(a.date))
   const { rows, footer } = paged(filtered, view)
   root.innerHTML = `<section class="op-page">
-    ${pageHeading('Operations', 'Log activity', '<button class="secondary-btn" type="button" data-import>Import farm records</button>')}
+    ${pageHeading('Planning records', 'Add planning entry', '<button class="secondary-btn" type="button" data-download>Export snapshot</button><button class="secondary-btn" type="button" data-import>Import snapshot</button>', 'h2')}
     ${summaries([['Eggs collected · 7 days', quantityFormat.format(total('eggs')), 'eggs'], ['Crops harvested · 7 days', quantityFormat.format(total('crop')), 'kg'], ['Entries · 7 days', weekly.length, '']])}
     <section class="panel op-ledger" aria-label="Production ledger">
       <div class="op-ledger-head"><h2 class="section-title">Production ledger</h2>
@@ -130,11 +130,23 @@ export function renderOperations(root, ctx) {
         <td data-label="Product" class="op-cell-title">${escape(row.product)}</td>
         <td data-label="Location">${escape(row.location) || '—'}</td>
         <td data-label="Quantity" class="op-numeric">${quantityFormat.format(row.quantity)} <small>${escape(row.unit)}</small></td>
-        <td class="op-action-cell">${recordOrigin(row) === 'imported' ? '<small title="' + escape(row.sourceId) + '">Streamlit ledger</small>' : editButton(row.id, row.product + ' entry on ' + formatDate(row.date))}</td></tr>`).join('')}</tbody></table></div>
+        <td class="op-action-cell">${recordOrigin(row) === 'imported' ? '<small title="' + escape(row.sourceId) + '">Imported snapshot</small>' : editButton(row.id, row.product + ' entry on ' + formatDate(row.date))}</td></tr>`).join('')}</tbody></table></div>
         ${rows.length ? '' : '<p class="op-empty">No production entries match this view.</p>'}${footer}
-    </section><p class="op-source-note">Use the <a href="#ledger">farm ledger</a> for daily flock records, deliveries and cash. Import its production totals here for planning.</p></section>`
+    </section><p class="op-source-note">These entries and imported snapshots are stored in this browser. Record farm output in the <a href="#ledger/flocks">flock log</a> and <a href="#ledger/beds">crop beds</a> to update the overview.</p></section>`
   bindView(root, ctx, 'logs', renderOperations, openLogForm)
   root.querySelector('[data-import]').onclick = () => openScaffoldImport(ctx)
+  root.querySelector('[data-download]').onclick = () => openForm('Export production snapshot',
+    `<label>Through date<input type="date" name="date" value="${escape(ctx.today)}" max="${escape(ctx.today)}" required></label>
+     <p class="lg-note op-full">Includes 90 days of recorded egg collections and harvest totals. Demonstration records are excluded.</p>`,
+    'Download JSON', async fields => {
+      const snapshot = await ctx.read('snapshot', { date: fields.get('date') })
+      const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' }))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'agren-production-' + snapshot.asOf + '.json'
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    })
 }
 
 export function renderContacts(root, ctx) {

@@ -122,9 +122,9 @@ function revenuePanel(model) {
       (total.revenue ? Math.round(100 * part.value / total.revenue) : 0) + '%</strong></li>').join('') + '</ul></div></div>'
 }
 
-function recentPanel(logs) {
+function recentPanel(logs, live) {
   const sorted = [...logs].reverse().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4)
-  return '<div class="panel-inside"><div class="panel-head"><h2 class="section-title">Recent production</h2><a class="text-link" href="#operations">All records ' +
+  return '<div class="panel-inside"><div class="panel-head"><h2 class="section-title">Recent production</h2><a class="text-link" href="' + (live ? '#ledger' : '#ledger/records') + '">All records ' +
     icon('arrowRight', 15) + '</a></div><table class="recent-table"><thead><tr><th>Product</th><th>Location</th><th>Recorded</th><th>Output</th></tr></thead><tbody>' +
     sorted.map(row => '<tr><td><span class="record-name"><i class="icon-tile ' + (row.kind === 'eggs' ? 'ochre' : 'sage') + '">' +
       icon(row.kind === 'eggs' ? 'egg' : 'sprout', 15) + '</i>' + esc(row.product) + '</span></td><td>' + esc(row.location) + '</td><td>' + dateLabel(row.date) +
@@ -151,7 +151,7 @@ export function renderOverview(root, ctx) {
   }
   const active = contacts.filter(contact => contact.stage !== 'Closed')
   root.innerHTML = '<section class="hero"><div class="hero-art" role="img" aria-label="Engraving of a farm and cultivated fields"></div><div class="hero-copy">' +
-    '<p class="hero-status"><i></i> Pre-incorporation · ' + (ctx.state.scaffoldImport ? 'Farm records imported' : 'Sample workspace') +
+    '<p class="hero-status"><i></i> Pre-incorporation · ' + (ctx.live ? (ctx.live.demo ? 'Demo ledger' : 'Farm ledger') : 'Offline planning records') +
     '</p><h1>Farm overview</h1><p class="hero-date">Valle de Bravo · ' + dateLabel(ctx.today, { month: 'long', day: 'numeric', year: 'numeric' }) +
     '</p><div class="hero-actions"><button type="button" id="quick-log">' + icon('plus', 15) + ' Log production</button><a href="#enterprise">Enterprise plan ' + icon('arrowRight', 15) +
     '</a></div></div></section><div class="metrics">' +
@@ -160,7 +160,10 @@ export function renderOverview(root, ctx) {
     metric('chart', 'clay', 'Projected revenue', money(model.totals.revenue), '', scenarios[scenario].label + ' case · 12 months · MXN') +
     metric('users', 'lavender', 'Active contacts', number(active.length), '', active.filter(c => c.kind === 'investor').length + ' investors · ' + active.filter(c => c.kind === 'client').length + ' clients') +
     '</div><div class="overview-grid"><section class="panel" id="production-chart"></section><section class="panel">' + revenuePanel(model) +
-    '</section><section class="panel">' + recentPanel(logs) + '</section><section class="panel">' + followUps(contacts) + '</section></div>'
-  root.querySelector('#quick-log').onclick = () => openLogForm(ctx)
+    '</section><section class="panel">' + recentPanel(logs, ctx.live) + '</section><section class="panel">' + followUps(contacts) + '</section></div>'
+  root.querySelector('#quick-log').onclick = () => {
+    if (ctx.live) location.hash = 'ledger/flocks'
+    else openLogForm(ctx)
+  }
   prepareChart(root, ctx)
 }

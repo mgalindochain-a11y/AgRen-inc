@@ -16,14 +16,16 @@ function calendarDate(value) {
 
 const sourceLabels = {
   demo: 'Illustrative sample',
+  ledger: 'Farm ledger',
   imported: 'Imported farm log',
   manual: 'Manual entry'
 }
 
-function importedProduction(state) {
-  const snapshot = state.scaffoldImport
-  if (snapshot?.mode !== 'actual') return ''
-  const logs = state.logs.filter(record => recordOrigin(record) === 'imported'
+function ledgerProduction(ctx) {
+  const snapshot = ctx.live || ctx.state.scaffoldImport
+  if (!ctx.live && snapshot?.mode !== 'actual') return ''
+  const expectedSource = ctx.live ? (ctx.live.demo ? 'demo' : 'ledger') : 'imported'
+  const logs = ctx.state.logs.filter(record => recordOrigin(record) === expectedSource
     && record.date >= snapshot.fromDate && record.date <= snapshot.asOf)
   const quantities = [['eggs', 'eggs collected'], ['crop', 'kg of crops harvested']].flatMap(([kind, unit]) => {
     const records = logs.filter(record => record.kind === kind)
@@ -31,9 +33,9 @@ function importedProduction(state) {
     const total = records.reduce((sum, row) => sum + row.quantity, 0)
     return [amount.format(total) + ' ' + unit]
   })
-  return `<section><h3>Imported production</h3>
-    <p class="brief-detail">${date.format(calendarDate(snapshot.fromDate))} – ${date.format(calendarDate(snapshot.asOf))} · Farm log</p>
-    <p>${quantities.length ? `The imported records show ${quantities.join(' and ')}.` : 'The import contains no production entries for this window.'} The import covers production quantities only.</p></section>`
+  return `<section><h3>${expectedSource === 'demo' ? 'Sample production' : 'Recorded production'}</h3>
+    <p class="brief-detail">${date.format(calendarDate(snapshot.fromDate))} – ${date.format(calendarDate(snapshot.asOf))} · ${sourceLabels[expectedSource]}</p>
+    <p>${quantities.length ? quantities.join(' and ') + '.' : 'No production entries in this period.'}</p></section>`
 }
 
 function financialBrief(ctx) {
@@ -55,7 +57,7 @@ function financialBrief(ctx) {
     ? `The team is reviewing the ${escape(proposedStructure.toLowerCase())} option.`
     : 'The founders are evaluating how the farm will operate and receive capital.'
   return `<p class="brief-intro">AgRen is seeking farm investment. Its September 2026 operating plan budgets sales of pasture-raised eggs by subscription and wholesale, with zero sales from the Huertas beds.</p>
-    ${importedProduction(ctx.state)}
+    ${ledgerProduction(ctx)}
     <section><h3>Illustrative operating projection</h3><p class="brief-detail">${period} · ${scenarios[key].label} scenario · MXN</p>
     <dl class="brief-measures"><div><dt>Annual revenue</dt><dd>${money.format(totals.revenue)}</dd></div>
     <div><dt>Operating costs</dt><dd>${money.format(totals.cost)}</dd></div>
@@ -70,7 +72,7 @@ function financialBrief(ctx) {
 function buyerBrief(ctx) {
   const logs = ctx.state.logs || []
   const snapshot = ctx.state.scaffoldImport
-  const endDate = snapshot?.mode === 'actual'
+  const endDate = !ctx.live && snapshot?.mode === 'actual'
     ? logs.reduce((current, row) => row.date <= ctx.today && row.date > current ? row.date : current, snapshot.asOf)
     : ctx.today
   const end = calendarDate(endDate)
@@ -95,7 +97,7 @@ function buyerBrief(ctx) {
     `<tr><th scope="row">${escape(item.product)}<small>${sourceLabels[item.source]}</small></th><td>${amount.format(item.total)} ${escape(item.unit)}</td>
       <td>${amount.format(item.lastQuantity)} ${escape(item.unit)}<small>${date.format(calendarDate(item.lastDate))}</small></td></tr>`
   ).join('')
-  return `<p class="brief-intro">AgRen is developing relationships with subscription and wholesale buyers. This ledger lists recorded production by product and source. Sample entries illustrate the workspace.</p>
+  return `<p class="brief-intro">AgRen is developing relationships with subscription and wholesale buyers. ${ctx.live?.demo ? 'The quantities below come from the demonstration ledger.' : 'Production is shown by product and source.'}</p>
     <section><h3>Production ledger</h3><p class="brief-detail">${date.format(start)} – ${date.format(end)}</p>
     ${rows ? `<table class="brief-output"><thead><tr><th scope="col">Product</th><th scope="col">Period total</th>
       <th scope="col">Latest day</th></tr></thead><tbody>${rows}</tbody></table>`
@@ -123,9 +125,9 @@ export function openBrief(ctx) {
     })
     dialog.querySelector('.brief-paper').innerHTML = `<header><div class="brief-brand">AgRen</div>
       <h2 id="brief-title">${audience === 'buyers' ? 'Buyer brief' : 'Investor brief'}</h2>
-      <p class="brief-date">Pre-incorporation farm project · ${date.format(calendarDate(ctx.today))}</p>
+      <p class="brief-date">Pre-incorporation farm project · ${date.format(calendarDate(ctx.today))}${ctx.ledgerOffline ? ' · Offline planning records' : ''}</p>
       </header>${audience === 'buyers' ? buyerBrief(ctx) : financialBrief(ctx)}
-      <footer>${audience === 'buyers' ? 'Source labels identify samples, farm-log imports and manually entered quantities. Manual entries require confirmation by the farm.' : 'Financial figures are scenario projections from editable assumptions. Production imports, when present, are reported separately.'}</footer>`
+      <footer>${audience === 'buyers' ? 'Availability and delivery dates are confirmed by the farm before each order.' : 'Financial figures are scenario projections from editable assumptions.'}</footer>`
   }
   render('investors')
   dialog.querySelectorAll('[data-audience]').forEach(button => button.addEventListener('click', () => render(button.dataset.audience)))

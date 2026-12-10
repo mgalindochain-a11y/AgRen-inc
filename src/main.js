@@ -1,17 +1,17 @@
-import { renderOperations, renderContacts, seedOperations } from './operations.js'
+import { renderContacts, seedOperations } from './operations.js'
 import { renderForecast } from './forecast.js'
 import { renderOverview } from './overview.js'
 import { renderLedger } from './ledger.js'
 import { seedEnterprise, renderEnterprise } from './enterprise.js'
 import { openBrief } from './brief.js'
 import { icon } from './ui.js'
+import { readLedger } from './ledger-api.js'
 
 const storageKey = 'agren.workspace.v1'
 const today = () => new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
 const pages = {
   overview: ['Overview', 'overview', renderOverview],
   ledger: ['Farm ledger', 'ledger', renderLedger],
-  operations: ['Operations', 'operations', renderOperations],
   forecast: ['Financial model', 'forecast', renderForecast],
   contacts: ['Contacts', 'users', renderContacts],
   enterprise: ['Enterprise plan', 'briefcase', renderEnterprise],
@@ -75,15 +75,28 @@ function context() {
   const original = state
   return { state: original, today: today(), save: patch => save(patch, original), notify }
 }
-const compactNames = { ledger: 'Ledger', operations: 'Logs', forecast: 'Model', enterprise: 'Enterprise' }
+const compactNames = { ledger: 'Ledger', forecast: 'Model', enterprise: 'Enterprise' }
 nav.innerHTML = Object.entries(pages).map(([key, [label, glyph]]) =>
   '<a href="#' + key + '" aria-label="' + label + '">' + icon(glyph, 16) +
   '<span class="full-name">' + label + '</span><span class="compact-name">' + (compactNames[key] || label) + '</span></a>').join('')
 document.querySelector('#brief-action').innerHTML = icon('file', 15) + 'Farm brief'
-document.querySelector('#brief-action').onclick = () => openBrief(context())
+async function productionContext() {
+  const date = today()
+  try {
+    const live = await readLedger('overview', { date })
+    const ctx = context()
+    return { ...ctx, live, state: { ...ctx.state, logs: live.logs } }
+  } catch {
+    return { ...context(), ledgerOffline: true }
+  }
+}
+document.querySelector('#brief-action').onclick = async () => openBrief(await productionContext())
 
+let renderVersion = 0
 function render() {
-  const selected = location.hash.slice(1)
+  const version = ++renderVersion
+  const [page, section] = location.hash.slice(1).split('/')
+  const selected = page === 'operations' ? 'ledger' : page
   const key = Object.hasOwn(pages, selected) ? selected : 'overview'
   for (const link of nav.querySelectorAll('a')) {
     if (link.hash === '#' + key) link.setAttribute('aria-current', 'page')
@@ -94,7 +107,18 @@ function render() {
   if (key === 'ledger') footerStatus.textContent = 'Operating records · Farm ledger'
   else footerStatus.textContent = storageFault ? 'Read-only demo' : state.scaffoldImport ? 'Local workspace · Farm records imported' : 'Sample records · Saved on this device'
   main.className = 'view-' + key
-  pages[key][2](main, context())
+  if (key === 'ledger') {
+    renderLedger(main, context(), page === 'operations' ? 'records' : section)
+  } else if (key === 'overview') {
+    if (!main.querySelector('.hero')) main.innerHTML = '<p class="lg-loading" role="status">Opening farm overview…</p>'
+    productionContext().then(ctx => {
+      if (version !== renderVersion) return
+      footerStatus.textContent = ctx.live ? 'Production · Farm ledger' : 'Offline · Browser planning records'
+      renderOverview(main, ctx)
+    })
+  } else {
+    pages[key][2](main, context())
+  }
 }
 window.addEventListener('hashchange', () => {
   if (location.hash === '#content') return

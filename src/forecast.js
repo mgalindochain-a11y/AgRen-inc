@@ -1,4 +1,8 @@
 import { assumptionFields, calculusDefinition, defaultAssumptions, forecast, scenarios } from './model.js'
+import { readLedger } from './ledger-api.js'
+import { table } from './ledger-ui.js'
+import { openForm } from './record-form.js'
+import { parseSnapshot } from './scaffold.js'
 
 const money = new Intl.NumberFormat('en-MX', {
   style: 'currency', currency: 'MXN', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0
@@ -32,13 +36,47 @@ function periodLabel(months) {
 
 export function assumptionSource(state) {
   const snapshot = state.scaffoldImport
-  if (!snapshot) return 'The forecast uses editable planning assumptions for egg and crop sales.'
-  const plan = snapshot.lastAppliedPlan ?? (snapshot.appliedAssumptions ? snapshot : null)
-  if (!plan) return 'The latest import supplied production records. This projection retains the workspace’s planning assumptions.'
+  const plan = state.appliedOperatingPlan ?? snapshot?.lastAppliedPlan ?? (snapshot?.appliedAssumptions ? snapshot : null)
+  if (!plan) return snapshot
+    ? 'The latest import supplied production records. This projection retains the workspace’s planning assumptions.'
+    : 'The forecast uses editable planning assumptions for egg and crop sales.'
   const revised = Object.entries(plan.assumptions).some(([key, value]) =>
     (state.assumptions?.[key] ?? defaultAssumptions[key]) !== value)
   const source = revised ? 'Some mapped inputs have since been edited.' : 'The mapped inputs match the selected plan.'
-  return `The plan applied from ${plan.asOf} supplied flock capacity, laying rate, effective egg price, crop harvest and payroll. Feed inputs are separate assumptions. ${source}`
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(plan.asOf) ? ' dated ' + plan.asOf : ''
+  return `The operating plan${date} supplied flock capacity, laying rate, effective egg price, crop harvest and payroll. Feed inputs are separate assumptions. ${source}`
+}
+
+async function reviewOperatingPlan(trigger, ctx, current) {
+  trigger.disabled = true
+  trigger.textContent = 'Reading operating plan…'
+  try {
+    const snapshot = await readLedger('snapshot', { date: ctx.today })
+    if (!trigger.isConnected) return
+    const { metadata } = parseSnapshot(JSON.stringify(snapshot))
+    const { sourceId, asOf, assumptions } = metadata
+    const rows = assumptionFields.filter(field => Object.hasOwn(assumptions, field.key)).map(field => [
+      field.label + ' (' + field.unit + ')',
+      current[field.key].toLocaleString('en'),
+      assumptions[field.key].toLocaleString('en'),
+    ])
+    const preview = '<div class="op-full"><p>Review the ledger inputs for ' + asOf + '.</p>' +
+      table(['Forecast input', 'Current', 'Operating plan'], rows) +
+      '<p class="lg-note">The plan uses full flock capacity, egg prices adjusted for the sales mix and rejects, payroll as overhead, and zero commercial crop harvest. Feed and crop costs and the crop sale price remain editable scenario inputs.</p></div>'
+    openForm('Use operating plan', preview, 'Apply five inputs', () => {
+      const saved = ctx.save({
+        assumptions: { ...ctx.state.assumptions, ...assumptions },
+        appliedOperatingPlan: { sourceId, asOf, assumptions },
+      })
+      if (saved) ctx.notify('Five operating plan inputs applied.')
+      return saved
+    })
+  } catch (error) {
+    if (trigger.isConnected) ctx.notify(error.message || 'The operating plan could not be read.')
+  } finally {
+    trigger.disabled = false
+    trigger.textContent = 'Use operating plan'
+  }
 }
 
 function chartScale(maximum) {
@@ -187,6 +225,7 @@ export function renderForecast(root, ctx) {
     <header class="fm-titlebar"><div><div class="eyebrow">Alternative farm scenario</div>
       <h1 class="page-heading">Financial model</h1></div>
       <div class="fm-actions"><button data-export class="secondary-btn" type="button">Export CSV</button>
+      <button data-use-operating-plan class="secondary-btn" type="button">Use operating plan</button>
       <button data-edit-assumptions class="primary-btn" type="button">Edit assumptions</button></div></header>
     <div class="fm-toolbar"><div class="fm-scenarios" role="group" aria-label="Forecast scenario">${buttons}</div>
       <span class="fm-period">${periodLabel(months)} · MXN</span></div>
@@ -217,6 +256,7 @@ export function renderForecast(root, ctx) {
     }
   }))
   root.querySelector('[data-export]').addEventListener('click', () => exportForecast(active))
+  root.querySelector('[data-use-operating-plan]').addEventListener('click', event => reviewOperatingPlan(event.currentTarget, ctx, assumptions))
   root.querySelector('[data-export-model]').addEventListener('click', async () => {
     try {
       const definition = await calculusDefinition(assumptions)

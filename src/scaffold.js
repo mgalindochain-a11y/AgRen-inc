@@ -27,6 +27,7 @@ function validDate(value) {
 }
 
 export function recordOrigin(row) {
+  if (row.origin === 'ledger') return 'ledger'
   if (row.origin === 'manual') return 'manual'
   if (row.origin === 'demo') return 'demo'
   if (row.origin === 'imported' && row.source === 'agren-sqlite') return 'imported'
@@ -39,7 +40,7 @@ export function parseSnapshot(text) {
   let source
   try { source = JSON.parse(text) } catch { throw new Error('This file does not contain valid JSON.') }
   ensure(object(source) && source.schema === schema && source.source === 'agren-sqlite',
-    'Choose a workspace snapshot exported from the Streamlit farm ledger.')
+    'Choose an AgRen farm ledger snapshot.')
   ensure(typeof source.sourceId === 'string' && /^agren-ledger-[a-f0-9]{16}$/.test(source.sourceId), 'The ledger identifier is invalid.')
   ensure(source.demoExcluded === true && source.currency === 'MXN', 'This import requires MXN records with demo entries excluded.')
   ensure(validDate(source.fromDate) && validDate(source.asOf) && (Date.parse(source.asOf) - Date.parse(source.fromDate)) === 89 * dayMs,
@@ -114,6 +115,7 @@ export function prepareImport(state, snapshot, applyAssumptions = false) {
   }
   if (applyAssumptions) {
     patch.assumptions = { ...state.assumptions, ...metadata.assumptions }
+    patch.appliedOperatingPlan = { sourceId: metadata.sourceId, asOf: metadata.asOf, assumptions: metadata.assumptions }
     validateAssumptions(patch.assumptions)
   }
   return { patch, added, updated, removed, changingLedger, otherSourceCount, demoCount: demoLogs.length + demoContacts.length, retainedCount: retained.length }
@@ -126,7 +128,7 @@ function preview(state, snapshot, summary) {
   const current = { ...defaultAssumptions, ...state.assumptions }
   return `<dl class="sc-import-counts"><div><dt>New entries</dt><dd>${summary.added}</dd></div>
     <div><dt>Changed</dt><dd>${summary.updated}</dd></div><div><dt>Removed</dt><dd>${summary.removed}</dd></div></dl>
-    <p><strong>${metadata.fromDate} – ${metadata.asOf}</strong><br>Streamlit ledger · ${escape(metadata.sourceId)}</p>
+    <p><strong>${metadata.fromDate} – ${metadata.asOf}</strong><br>Farm ledger · ${escape(metadata.sourceId)}</p>
     <p>${snapshot.logs.length ? snapshot.logs.length + ' production entries cover gross eggs collected and harvested kilograms across beds.' : 'The source contains no actual production entries in this window.'}
     ${summary.retainedCount} local or out-of-window production entries stay in the workspace.
     ${summary.demoCount ? summary.demoCount + ' example records will move to the demo archive.' : ''}</p>
@@ -147,7 +149,7 @@ export function openScaffoldImport(ctx) {
   dialog.setAttribute('aria-labelledby', 'sc-import-title')
   dialog.innerHTML = `<form><div class="op-dialog-head"><h2 class="section-title" id="sc-import-title">Import farm records</h2>
     <button class="op-x" type="button" data-close aria-label="Close dialog">×</button></div>
-    <p>In the Streamlit farm ledger, open <strong>Planeación de escenarios</strong> and select <strong>Descargar copia para planeación</strong>. Import that file to save the records on this device.</p>
+    <p>Choose an AgRen production snapshot to save a dated copy in this browser’s planning records.</p>
     <label class="sc-file">Farm snapshot (.json)<input type="file" accept=".json,application/json" required></label>
     <div data-preview aria-live="polite"></div><p class="op-error" role="alert" hidden></p>
     <div class="op-dialog-footer"><button class="secondary-btn" type="button" data-close>Cancel</button>

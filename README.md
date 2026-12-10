@@ -1,10 +1,10 @@
 # AgRen farm workspace
 
-The workspace brings farm operations, enterprise formation and investor planning together for the Valle de Bravo farm. Open **Farm ledger** for the team's Spanish operating screens. Use the English planning views for crop and flock scenarios, client follow-ups, founder decisions and printable briefs. See the [project brief](docs/brief.md) for the September 2026 plan and open questions.
+AgRen brings flock and crop operations, farm finances, enterprise formation and investor planning into one workspace for the Valle de Bravo farm. The native forms use Mariano’s SQLite ledger. Production comparisons, cash runway and monthly reports use the farm’s existing Becker plan and Python calculations. [Project brief](docs/brief.md)
 
-## Run both apps
+## Run the workspace
 
-From this repository, install the Python and Node dependencies, then start the workspace. The planner uses Node 22.12 or later.
+Use Python and Node 22.12 or later.
 
 ```bash
 python3 -m venv .venv
@@ -13,28 +13,31 @@ npm ci
 npm start
 ```
 
-Open [the workspace](http://localhost:5173) or go directly to [Farm ledger](http://localhost:5173/#ledger). The ledger saves edits to the same SQLite database whether opened inside the workspace or [in its own tab](http://localhost:8517). It compares production with the Becker 2.0 plan and generates the shared-core monthly operating report. A new ledger starts with demo data. Clear it in *Plan y ajustes* before entering real records.
+Open [the workspace](http://localhost:5173) or go straight to [the farm ledger](http://localhost:5173/#ledger). For another port use `npm start -- --planner-port 5180`. The server runs on loopback and opens its Python ledger worker on the first database request. Development (`npm run dev`) and local build preview (`npm run build && npm run preview`) also serve the API. Static files alone support the browser planning tools; native ledger operations need the local service.
 
-The combined launcher accepts custom ports, for example `npm start -- --planner-port 5180 --ledger-port 8520`. For separate development, `npm run dev` starts Vite and `.venv/bin/streamlit run app.py --server.port 8517` starts the ledger. Set `VITE_LEDGER_URL` on the planner and `AGREN_PLANNER_URL` on the ledger when their addresses differ from the defaults.
+## Farm ledger
 
-## Planning workspace
+| Section | Work you can do |
+|---|---|
+| Flock log | Register a flock, record eggs, rejects, deaths and feed, correct a day’s entry, and see missing dates by module. |
+| Crop beds | Inspect the 24 beds and record soil preparation, planting, care or harvest. Distribute one harvest weight across the selected beds. |
+| Actuals vs. plan | Compare recorded yield, laying rate, rejects and mortality with the operating plan. Inspect module and weekly results. |
+| Sales & deliveries | Maintain customers and subscriptions, record wholesale sales or presale fulfillment, and book weekly deliveries. |
+| Cash & runway | Record operating, capital and funding movements. Paid sales contribute cash. Presale fulfillment reduces the product obligation. |
+| Monthly report | Review actual revenue, operating costs, margin, cash, commitments and owner hours. Download the shared-core report as Markdown or JSON. |
+| Operating plan | Edit flock, payroll, sales and financing assumptions. Round 2 terms are projected until marked closed. Review or clear sample data here. |
+| Planning records | Revisit browser-local production notes, or export and import dated snapshots for offline planning. |
 
-The local browser workspace supports founder, investor and customer planning for the **pre-incorporation** farm project in Valle de Bravo. The Spanish Streamlit app remains the operating ledger. The English planner opens with a fictional diversified farm that illustrates egg and crop sales. The September Becker plan assumes egg sales and zero Huertas revenue.
+Farm records live in `data/agren.db`. Set `AGREN_DB` to open another ledger. An existing database opens in place. A new database starts with labeled demo records. The original Spanish Streamlit interface can still open the same database directly with `.venv/bin/streamlit run app.py`.
 
-Use the same browser and address to return to saved planning work. Each browser profile keeps its own planning records in local storage.
+## Overview, forecasts and briefs
 
-- **Overview and Operations** track egg collection and harvested weight. Manual planning entries stay in the browser. The buyer brief identifies each quantity's source.
-- **Financial model** projects 12 full calendar months under base, downside and upside assumptions. Edit the flock, laying rate, feed, prices, crop yield, variable costs and overhead. Download the monthly CSV or a hashed Calculus model definition.
-- **Contacts and Farm brief** track clients, investors, stages and follow-ups. Choose an investor or buyer brief to print or save as PDF. Investor projections assume production sells and exclude financing, tax and capital expenditure. Buyer quantities show recorded production; availability and terms need confirmation.
-- **Enterprise plan** records the operating structure, founders, land rights, signing authority, fiscal setup, working capital and a pilot order. Record cash, assets and labour with purpose, date, evidence and proposed treatment. Loan, presale, cash received and proposed ownership each have their own place. Review status records an internal decision. Legal form, tax regime and filings remain open for the founders and their advisers.
+- **Overview** reads production directly from SQLite. A saved flock entry or harvest appears the next time you open the overview or farm brief. Demo production is shown until the ledger contains real production entries. The overview and briefs then use real production only.
+- **Financial model** projects 12 full months under base, downside and upside assumptions. **Use operating plan** previews five inputs from the saved farm plan and applies them on confirmation. Feed and other scenario inputs stay editable. Download monthly projections as CSV or a hashed Calculus model definition.
+- **Contacts and Farm brief** track prospects and follow-ups. Print an investor brief with projected financials or a buyer brief with dated quantities. Gross egg collections include rejects, and saleable availability and delivery terms require confirmation.
+- **Enterprise plan** records founder contributions, land rights, signing authority, fiscal setup, working capital and pilot terms for the pre-incorporation farm. Record purpose, date, evidence and proposed treatment. Review status records an internal decision.
 
-### Bring in farm records
-
-1. In **Farm ledger**, select **Export to planner**, choose a cutoff date and download the JSON snapshot. In the standalone Spanish app, open **Negocio → Planeación de escenarios**.
-2. In the planner, open **Operations → Import farm records**. Review the change counts and confirm the import. It covers 90 days of daily gross eggs and total harvested kilograms. Demo rows, customer details and notes are excluded. The planner sets aside its sample records on first import.
-3. Optionally apply the five mapped plan values. These use full planned hen capacity, gross laying rate, effective receipts per collected dozen after the planned channel mix and rejects, monthly payroll as overhead, and zero planned crop sales. Feed inputs remain editable scenario assumptions. Ramp-up, flock mortality, presale delivery and financing commitments stay in the operating plan.
-
-The local handoff is one-way. Reimporting the same snapshot is idempotent. Edit imported daily totals in Streamlit, then export again. The planner asks before replacing changed rows or switching ledgers. Manual planning entries survive refreshes; recording the same production in both places would count it twice.
+Each browser profile stores its own contact pipeline, enterprise plan, forecast assumptions and planning notes. The seeded diversified forecast models egg and crop sales. The September Becker operating plan assumes egg sales and zero Huertas revenue. On a static or disconnected workspace, the overview and briefs identify their fallback to browser records.
 
 ### Run the checks
 
@@ -53,23 +56,13 @@ CALCULUS_SRC=/path/to/calculus/src npm test
 
 To execute a downloaded definition, add `--definition /path/to/model.json` to the adapter command. Supply the forecast's `--start YYYY-MM` and `--scenario` to reproduce a displayed run.
 
-## What's in it
-
-| Page | What it does |
-|---|---|
-| Registro diario | Daily per-module capture: eggs, broken/rejected, deaths, feed, notes. Flags missing days. Re-entering a day overwrites it. |
-| Tablero vs. plan | Laying rate, sellable eggs, mortality and rejects against the plan, which ramps up over the first weeks after each flock arrives. |
-| Huertas | Bed activity log for the 24-bed block. |
-| Clientes y ventas | Subscribers and wholesale buyers, one-click weekly delivery, single sales, presale (Tramo B) balance, subscribers still needed. |
-| Caja | Cash movements (operations, capex, funding, financing), balance, monthly flows, runway. |
-| Reporte mensual | Shared-core v1 report with Markdown and JSON export, plus the weekly owner-hours estimate. |
-| Planeación de escenarios | Export a bounded production snapshot and selected assumptions to the local planning workspace. |
-| Plan y ajustes | Flock arrivals, plan assumptions, Ronda 2 terms, demo data. |
-
 ## Layout
 
 ```
-app.py                  navigation and first-run setup
+src/                    native farm ledger and planning interface
+vite.config.js          local API for development and preview
+modules/farm/ledger_*   native ledger actions and Python worker
+app.py                  standalone Spanish Streamlit entry point
 core/                   shared across businesses
   standard_output.py    MonthlyReport format (v1), KPI status, Markdown export
   render.py             Streamlit view of any MonthlyReport

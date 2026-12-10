@@ -1,0 +1,13 @@
+.ent-page .op-page-head .eyebrow { display: block; margin-bottom: 6px; }
+.ent-decisions td:first-child { width: 52%; }
+.ent-empty { padding: 24px; border-top: 1px solid var(--op-line); }
+.ent-empty h3 { margin: 0; font-weight: 550; font-size: 1rem; }
+.ent-empty p, .ent-footnote, .ent-form-note, .ent-reference { color: #606c60; font-size: .81rem; line-height: 1.6; }
+.ent-empty p { margin: 6px 0 0; }
+.ent-footnote { margin: 12px 2px; }
+.ent-form-note, .ent-reference p { margin: 0; }
+.ent-reference { padding: 12px; border: 1px solid #dce1d6; border-radius: 5px; background: #f7f8f2; }
+.ent-reference a { color: #345838; text-underline-offset: 2px; }
+@media (max-width: 560px) {
+  .ent-decisions td:first-child { width: auto; grid-column: 1/-1; }
+}

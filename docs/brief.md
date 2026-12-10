@@ -3,6 +3,10 @@
 Sources: the "Becker 2.0" Cowork project (Sep-2026 rebuild) and the
 direction agreed in `marshals-inc/og.md` after the first sit-down.
 
+## December 2026 status
+
+The founder confirms that the farm project has yet to incorporate. References in the September plan to shareholders or financing describe planning assumptions. Ownership, signatories, fiscal registration and any commitments require their own evidence. The planning workspace keeps a decision register, a contribution ledger and pilot-order terms for this stage.
+
 ## Where this app fits
 
 The bigger plan is a holding OS with three layers:

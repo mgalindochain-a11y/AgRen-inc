@@ -1,0 +1,94 @@
+.brief-dialog {
+  color: #283e30;
+  font: inherit;
+  width: min(720px, calc(100% - 24px));
+  max-height: 88dvh;
+  padding: 0;
+  background: #fffef9;
+  border: 1px solid #c9cfbe;
+  border-radius: 12px;
+  box-sizing: border-box;
+  box-shadow: 0 18px 70px #162e2133;
+  overscroll-behavior: contain;
+}
+.brief-dialog::backdrop { background: #182b207d; }
+.brief-tools, .brief-actions, .brief-tabs { display: flex; align-items: center; gap: 8px; }
+.brief-tools {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid #d9dece;
+  background: #f5f5ea;
+}
+.brief-tabs { gap: 2px; padding: 3px; border-radius: 6px; border: 1px solid #d5dbca; }
+.brief-tabs button, .brief-close {
+  font: inherit;
+  font-size: .8rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: #35523d;
+}
+.brief-tabs button[aria-pressed=true] { background: #36573d; color: white; }
+.brief-close { font-size: 1.4rem; line-height: 1; }
+.brief-paper { padding: clamp(20px, 4vw, 42px); font-size: .92rem; line-height: 1.5; }
+.brief-brand { font: 600 1rem/1.3 'DM Sans', sans-serif; letter-spacing: -.04em; }
+.brief-paper h2, .brief-paper h3 { font-family: 'Baskervville', Georgia, serif; font-weight: 400; color: #203e2a; }
+.brief-paper h2 { font-size: clamp(34px, 4vw, 47px); line-height: 1.1; margin: 9px 0 8px; letter-spacing: -.04em; }
+.brief-paper h3 { font-size: 1.4rem; line-height: 1.2; margin: 0 0 5px; }
+.brief-date, .brief-detail, .brief-output small, .brief-paper footer { color: #657060; font-size: .8rem; }
+.brief-paper p { margin: 6px 0; }
+.brief-paper header { border-bottom: 1px solid #c1cbb7; padding-bottom: 12px; }
+.brief-paper .brief-intro { margin: 16px 0; }
+.brief-paper section { margin: 22px 0; }
+.brief-measures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #d7dfcf; padding: 12px 0; gap: 10px; margin: 13px 0; }
+.brief-measures dt { font-size: .83rem; }
+.brief-measures dd { margin: 4px 0 0; font: 500 clamp(18px, 2.8vw, 26px)/1.2 'Baskervville', Georgia, serif; overflow-wrap: anywhere; }
+.brief-assumptions { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin: 9px 0 13px; }
+.brief-assumptions div { padding: 7px 0; border-bottom: 1px solid #e2e5d9; }
+.brief-assumptions dt { font-size: .78rem; color: #606d5e; }
+.brief-assumptions dd { margin: 0; font-size: .92rem; }
+.brief-output { width: 100%; border-collapse: collapse; margin: 12px 0; table-layout: fixed; }
+.brief-output td, .brief-output th { padding: 8px 3px; text-align: right; border-bottom: 1px solid #dbe1d2; overflow-wrap: anywhere; }
+.brief-output th:first-child { text-align: left; }
+.brief-output thead th { font-weight: 500; color: #60715e; font-size: .8rem; }
+.brief-output small { display: block; }
+.brief-paper footer { border-top: 1px solid #c1cbb7; padding-top: 12px; }
+@media (max-width: 440px) {
+  .brief-tools { padding: 9px; gap: 4px; }
+  .brief-tabs button { padding-inline: 7px; }
+  .brief-actions { gap: 3px; }
+}
+@media print {
+  body.brief-open { background: white !important; color: black; display: block !important; overflow: visible !important; }
+  body.brief-open > :not(.brief-dialog) { display: none !important; }
+  body.brief-open > dialog.brief-dialog {
+    display: block !important;
+    position: static !important;
+    background: white;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    inset: auto;
+    padding: 0;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    margin: 0;
+  }
+  .brief-dialog::backdrop, .brief-dialog .brief-tools { display: none !important; }
+  .brief-paper { font: 10pt/1.35 'DM Sans', sans-serif; padding: 4mm 6mm; }
+  .brief-paper h2 { font-size: 28pt; }
+  .brief-paper h3 { font-size: 15pt; }
+  .brief-paper section { margin-block: 12pt; }
+  .brief-paper section h3 { break-after: avoid; }
+  .brief-assumptions div, .brief-output tr, .brief-measures { break-inside: avoid; }
+  .brief-assumptions { grid-template-columns: repeat(3, 1fr); }
+}

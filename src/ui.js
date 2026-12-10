@@ -1,0 +1,18 @@
+import { createElement, ArrowDownRight, ArrowRight, ArrowUpRight, BriefcaseBusiness, ChartColumnIncreasing, ChartNoAxesCombined, ClipboardList, Egg, FileText, LayoutDashboard, Plus, Sprout, UsersRound } from 'lucide'
+
+const artwork = { arrowDown: ArrowDownRight, arrowRight: ArrowRight, arrowUp: ArrowUpRight, briefcase: BriefcaseBusiness, chart: ChartColumnIncreasing, forecast: ChartNoAxesCombined, operations: ClipboardList, egg: Egg, file: FileText, overview: LayoutDashboard, plus: Plus, sprout: Sprout, users: UsersRound }
+
+export function icon(name, size = 18) {
+  return createElement(artwork[name], { width: size, height: size, 'stroke-width': 1.65, 'aria-hidden': 'true', focusable: 'false' }).outerHTML
+}
+
+export const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value)
+export const money = value => '$' + new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value)
+export function shifted(iso, days) {
+  const date = new Date(iso + 'T12:00:00Z')
+  date.setUTCDate(date.getUTCDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+export function dateLabel(iso, options = { month: 'short', day: 'numeric' }) {
+  return new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'))
+}

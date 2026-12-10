@@ -1,0 +1,30 @@
+.ledger-heading { margin: 0 0 18px; }
+.ledger-heading p, .ledger-setup p { margin: 7px 0 0; color: var(--muted); }
+.ledger-panel { overflow: hidden; }
+.ledger-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  padding: 11px 15px;
+  border-bottom: 1px solid var(--line);
+}
+.ledger-toolbar label { font-weight: 600; font-size: 13px; }
+.ledger-toolbar select {
+  max-width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.ledger-open { margin-left: auto; text-decoration: none; }
+.ledger-frame { display: block; width: 100%; height: max(500px, 72dvh); border: 0; background: white; }
+.ledger-setup { padding: 20px; }
+.ledger-setup a { display: inline-flex; align-items: center; gap: 5px; margin-top: 15px; }
+@media (max-width: 520px) {
+  .ledger-toolbar { gap: 6px; padding: 9px; }
+  .ledger-toolbar label { flex-basis: 100%; }
+  .ledger-toolbar select, .ledger-open { font-size: 12px; }
+  .ledger-open { padding: 7px; }
+}

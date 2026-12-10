@@ -88,3 +88,4 @@
 .sc-inputs { width: 100%; margin: 6px 0; border-collapse: collapse; font-size: .8rem; }
 .sc-inputs th, .sc-inputs td { border-bottom: 1px solid #dce1d6; padding: 5px; text-align: right; }
 .sc-inputs th:first-child, .sc-inputs td:first-child { text-align: left; }
+.op-source-note { margin: 12px 0; font-size: .85rem; color: var(--muted); }

@@ -1,6 +1,8 @@
 import json
+import os
 import sqlite3
 from datetime import date
+from urllib.parse import urlsplit
 
 import streamlit as st
 
@@ -45,4 +47,5 @@ st.download_button(
 st.subheader("Abrir el espacio de planeación")
 st.write("Con el planificador local en ejecución, abre Operaciones e importa el archivo que descargaste. "
          "La importación se guarda en ese navegador.")
-st.link_button("Abrir planificador local", "http://localhost:5173/#operations")
+planner = urlsplit(os.environ.get("AGREN_PLANNER_URL") or "http://localhost:5173/")
+st.link_button("Abrir planificador", planner._replace(fragment="operations").geturl())

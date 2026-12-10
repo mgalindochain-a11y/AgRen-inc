@@ -132,7 +132,7 @@ export function renderOperations(root, ctx) {
         <td data-label="Quantity" class="op-numeric">${quantityFormat.format(row.quantity)} <small>${escape(row.unit)}</small></td>
         <td class="op-action-cell">${recordOrigin(row) === 'imported' ? '<small title="' + escape(row.sourceId) + '">Streamlit ledger</small>' : editButton(row.id, row.product + ' entry on ' + formatDate(row.date))}</td></tr>`).join('')}</tbody></table></div>
         ${rows.length ? '' : '<p class="op-empty">No production entries match this view.</p>'}${footer}
-    </section></section>`
+    </section><p class="op-source-note">Use the <a href="#ledger">farm ledger</a> for daily flock records, deliveries and cash. Import its production totals here for planning.</p></section>`
   bindView(root, ctx, 'logs', renderOperations, openLogForm)
   root.querySelector('[data-import]').onclick = () => openScaffoldImport(ctx)
 }

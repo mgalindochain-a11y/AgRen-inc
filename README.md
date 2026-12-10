@@ -1,38 +1,27 @@
-# Agren: farm module (prototype)
+# AgRen farm workspace
 
-Module 1 of the holding OS. Captures what actually happens at the farm and
-compares it with the Sep-2026 plan (Becker 2.0 model). It also produces the
-shared-core monthly report that the other businesses will reuse.
-Background and open questions: [docs/brief.md](docs/brief.md).
+The workspace brings farm operations, enterprise formation and investor planning together for the Valle de Bravo farm. Open **Farm ledger** for the team's Spanish operating screens. Use the English planning views for crop and flock scenarios, client follow-ups, founder decisions and printable briefs. See the [project brief](docs/brief.md) for the September 2026 plan and open questions.
 
-The interface is in Spanish because the farm team will use it. The code is in English.
+## Run both apps
 
-## Run
+From this repository, install the Python and Node dependencies, then start the workspace. The planner uses Node 22.12 or later.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt -r requirements-dev.txt
-.venv/bin/streamlit run app.py
+npm ci
+npm start
 ```
 
-Open http://localhost:8501. On a brand-new database the app loads **demo
-data**. Clear it in *Plan y ajustes* before entering real data. Once cleared,
-it is never loaded again automatically.
+Open [the workspace](http://localhost:5173) or go directly to [Farm ledger](http://localhost:5173/#ledger). The ledger saves edits to the same SQLite database whether opened inside the workspace or [in its own tab](http://localhost:8517). It compares production with the Becker 2.0 plan and generates the shared-core monthly operating report. A new ledger starts with demo data. Clear it in *Plan y ajustes* before entering real records.
 
-Tests: `.venv/bin/python -m pytest`
+The combined launcher accepts custom ports, for example `npm start -- --planner-port 5180 --ledger-port 8520`. For separate development, `npm run dev` starts Vite and `.venv/bin/streamlit run app.py --server.port 8517` starts the ledger. Set `VITE_LEDGER_URL` on the planner and `AGREN_PLANNER_URL` on the ledger when their addresses differ from the defaults.
 
 ## Planning workspace
 
 The local browser workspace supports founder, investor and customer planning for the **pre-incorporation** farm project in Valle de Bravo. The Spanish Streamlit app remains the operating ledger. The English planner opens with a fictional diversified farm that illustrates egg and crop sales. The September Becker plan assumes egg sales and zero Huertas revenue.
 
-Start the planner from this repository using Node 22.12+ and npm.
-
-```bash
-npm ci
-npm run dev -- --port 5173 --strictPort
-```
-
-Open [the local planning workspace](http://localhost:5173). Use the same browser and address to return to saved work. Each browser profile keeps its own workspace in local storage.
+Use the same browser and address to return to saved planning work. Each browser profile keeps its own planning records in local storage.
 
 - **Overview and Operations** track egg collection and harvested weight. Manual planning entries stay in the browser. The buyer brief identifies each quantity's source.
 - **Financial model** projects 12 full calendar months under base, downside and upside assumptions. Edit the flock, laying rate, feed, prices, crop yield, variable costs and overhead. Download the monthly CSV or a hashed Calculus model definition.
@@ -41,7 +30,7 @@ Open [the local planning workspace](http://localhost:5173). Use the same browser
 
 ### Bring in farm records
 
-1. In Streamlit, open **Negocio → Planeación de escenarios**, choose a cutoff date and download the JSON snapshot.
+1. In **Farm ledger**, select **Export to planner**, choose a cutoff date and download the JSON snapshot. In the standalone Spanish app, open **Negocio → Planeación de escenarios**.
 2. In the planner, open **Operations → Import farm records**. Review the change counts and confirm the import. It covers 90 days of daily gross eggs and total harvested kilograms. Demo rows, customer details and notes are excluded. The planner sets aside its sample records on first import.
 3. Optionally apply the five mapped plan values. These use full planned hen capacity, gross laying rate, effective receipts per collected dozen after the planned channel mix and rejects, monthly payroll as overhead, and zero planned crop sales. Feed inputs remain editable scenario assumptions. Ramp-up, flock mortality, presale delivery and financing commitments stay in the operating plan.
 

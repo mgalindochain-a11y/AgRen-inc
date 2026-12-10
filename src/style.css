@@ -138,7 +138,7 @@ a { color: var(--green); }
   #main-nav a { padding-inline: 8px; gap: 5px; }
   .mix-body { gap: 13px; }
 }
-@media (max-width: 870px) {
+@media (max-width: 1200px) {
   .nav-wrap { display: grid; grid-template-columns: 1fr auto; gap: 0; padding-top: 12px; }
   .brand { font-size: 30px; } .brand img { width: 30px; height: 30px; }
   #main-nav { grid-column: 1/-1; grid-row: 2; margin-block: 9px 6px; overflow-x: auto; scrollbar-width: thin; gap: 5px; }
@@ -180,4 +180,7 @@ a { color: var(--green); }
   #main-nav .compact-name { display: inline; }
   #main-nav .full-name { display: none; }
   .production-svg text { font-size: 10px; }
+}
+@media (max-width: 365px) {
+  #main-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

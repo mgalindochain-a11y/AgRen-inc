@@ -1,6 +1,7 @@
 import { renderOperations, renderContacts, seedOperations } from './operations.js'
 import { renderForecast } from './forecast.js'
 import { renderOverview } from './overview.js'
+import { renderLedger } from './ledger.js'
 import { seedEnterprise, renderEnterprise } from './enterprise.js'
 import { openBrief } from './brief.js'
 import { icon } from './ui.js'
@@ -9,6 +10,7 @@ const storageKey = 'agren.workspace.v1'
 const today = () => new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
 const pages = {
   overview: ['Overview', 'overview', renderOverview],
+  ledger: ['Farm ledger', 'ledger', renderLedger],
   operations: ['Operations', 'operations', renderOperations],
   forecast: ['Financial model', 'forecast', renderForecast],
   contacts: ['Contacts', 'users', renderContacts],
@@ -73,7 +75,7 @@ function context() {
   const original = state
   return { state: original, today: today(), save: patch => save(patch, original), notify }
 }
-const compactNames = { forecast: 'Model', enterprise: 'Enterprise' }
+const compactNames = { ledger: 'Ledger', operations: 'Logs', forecast: 'Model', enterprise: 'Enterprise' }
 nav.innerHTML = Object.entries(pages).map(([key, [label, glyph]]) =>
   '<a href="#' + key + '" aria-label="' + label + '">' + icon(glyph, 16) +
   '<span class="full-name">' + label + '</span><span class="compact-name">' + (compactNames[key] || label) + '</span></a>').join('')
@@ -89,7 +91,8 @@ function render() {
   }
   document.title = 'AgRen · ' + pages[key][0]
   const footerStatus = document.querySelector('#storage-status')
-  footerStatus.textContent = storageFault ? 'Read-only demo' : state.scaffoldImport ? 'Local workspace · Farm records imported' : 'Sample records · Saved on this device'
+  if (key === 'ledger') footerStatus.textContent = 'Operating records · Farm ledger'
+  else footerStatus.textContent = storageFault ? 'Read-only demo' : state.scaffoldImport ? 'Local workspace · Farm records imported' : 'Sample records · Saved on this device'
   main.className = 'view-' + key
   pages[key][2](main, context())
 }

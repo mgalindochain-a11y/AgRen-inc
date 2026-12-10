@@ -1,6 +1,6 @@
-import { createElement, ArrowDownRight, ArrowRight, ArrowUpRight, BriefcaseBusiness, ChartColumnIncreasing, ChartNoAxesCombined, ClipboardList, Egg, FileText, LayoutDashboard, Plus, Sprout, UsersRound } from 'lucide'
+import { createElement, ArrowDownRight, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, ChartColumnIncreasing, ChartNoAxesCombined, ClipboardList, Egg, FileText, LayoutDashboard, Plus, Sprout, UsersRound } from 'lucide'
 
-const artwork = { arrowDown: ArrowDownRight, arrowRight: ArrowRight, arrowUp: ArrowUpRight, briefcase: BriefcaseBusiness, chart: ChartColumnIncreasing, forecast: ChartNoAxesCombined, operations: ClipboardList, egg: Egg, file: FileText, overview: LayoutDashboard, plus: Plus, sprout: Sprout, users: UsersRound }
+const artwork = { arrowDown: ArrowDownRight, arrowRight: ArrowRight, arrowUp: ArrowUpRight, briefcase: BriefcaseBusiness, chart: ChartColumnIncreasing, forecast: ChartNoAxesCombined, operations: ClipboardList, ledger: BookOpen, egg: Egg, file: FileText, overview: LayoutDashboard, plus: Plus, sprout: Sprout, users: UsersRound }
 
 export function icon(name, size = 18) {
   return createElement(artwork[name], { width: size, height: size, 'stroke-width': 1.65, 'aria-hidden': 'true', focusable: 'false' }).outerHTML

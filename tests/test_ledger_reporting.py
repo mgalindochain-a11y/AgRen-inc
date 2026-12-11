@@ -59,7 +59,7 @@ def test_sample_cleanup_keeps_real_rows_and_referenced_parents():
 def test_sample_load_collision_rolls_back_every_sample():
     monday = date.today() - timedelta(days=date.today().weekday() + 7)
     ledger_reporting.record_owner_hours({"date": monday.isoformat(), "hours": 3})
-    with pytest.raises(ValueError, match="overlap"):
+    with pytest.raises(ValueError, match="coinciden"):
         ledger_reporting.change_demo({"action": "load", "confirmed": True})
     assert not db.has_demo_data()
     assert db.scalar("SELECT hours FROM owner_hours WHERE week_start=?", (monday.isoformat(),)) == 3

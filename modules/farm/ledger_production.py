@@ -17,6 +17,7 @@ ACTIVITIES = ("Preparación de suelo", "Composta", "Siembra", "Riego", "Deshierb
               "Control de plagas", "Cosecha")
 ENTRY_FIELDS = ("eggs_collected", "eggs_rejected", "deaths", "feed_kg", "entered_by", "notes", "is_demo")
 PAGE_SIZE = 12
+FIELD_NAMES = {"module": "módulo", "entered_by": "registrado por", "notes": "notas", "crop": "cultivo"}
 
 
 def _date(data, key):
@@ -26,31 +27,31 @@ def _date(data, key):
         if parsed.isoformat() != raw:
             raise ValueError
     except (TypeError, ValueError):
-        raise ValueError("Enter a valid date.") from None
+        raise ValueError("Ingresa una fecha válida.") from None
     return parsed
 
 
 def _count(data, key, label, positive=False):
     value = data.get(key)
     if type(value) is not int or not (int(positive) <= value <= 100_000_000):
-        raise ValueError(f"Enter a valid whole number for {label}.")
+        raise ValueError(f"Ingresa un número entero válido para {label}.")
     return value
 
 
 def _weight(data, key):
     value = data.get(key)
     if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= 100_000_000:
-        raise ValueError("Enter a valid nonnegative weight.")
+        raise ValueError("Ingresa un peso válido no negativo.")
     return value
 
 
 def _text(data, key, required=False, limit=500):
     value = data.get(key, "")
     if not isinstance(value, str) or len(value) > limit:
-        raise ValueError(f"Use up to {limit} characters for {key.replace('_', ' ')}.")
+        raise ValueError(f"Usa hasta {limit} caracteres en {FIELD_NAMES.get(key, key)}.")
     value = value.strip()
     if required and not value:
-        raise ValueError(f"Enter a value for {key.replace('_', ' ')}.")
+        raise ValueError(f"Ingresa un valor para {FIELD_NAMES.get(key, key)}.")
     return value
 
 
@@ -73,12 +74,12 @@ def read_entry(data):
 
 def register_flock(data):
     module = _text(data, "module", True, 80)
-    hens = _count(data, "hens_placed", "hens received", positive=True)
+    hens = _count(data, "hens_placed", "gallinas recibidas", positive=True)
     placed_on = _date(data, "placed_on").isoformat()
     try:
         db.execute("INSERT INTO flocks(module,hens_placed,placed_on) VALUES(?,?,?)", (module, hens, placed_on))
     except sqlite3.IntegrityError:
-        raise ValueError("A flock with that module name already exists.") from None
+        raise ValueError("Ya existe una parvada con ese nombre de módulo.") from None
     return {"module": module}
 
 
@@ -86,32 +87,32 @@ def record_daily(data):
     module = _text(data, "module", True, 80)
     day = _date(data, "log_date")
     if day > date.today():
-        raise ValueError("Daily records must be dated today or earlier.")
-    eggs = _count(data, "eggs_collected", "eggs collected")
-    rejected = _count(data, "eggs_rejected", "rejected eggs")
-    deaths = _count(data, "deaths", "deaths")
+        raise ValueError("Los registros diarios deben tener fecha de hoy o anterior.")
+    eggs = _count(data, "eggs_collected", "huevos recolectados")
+    rejected = _count(data, "eggs_rejected", "huevos rechazados")
+    deaths = _count(data, "deaths", "muertes")
     feed = _weight(data, "feed_kg")
     recorder = _text(data, "entered_by", limit=80)
     notes = _text(data, "notes")
     if rejected > eggs:
-        raise ValueError("Rejected eggs exceed the number collected.")
+        raise ValueError("Los huevos rechazados superan los recolectados.")
     with db.connect() as conn:
         conn.execute("BEGIN IMMEDIATE")
         flock = conn.execute("SELECT hens_placed,placed_on FROM flocks WHERE module=?", (module,)).fetchone()
         if flock is None or day.isoformat() < flock[1]:
-            raise ValueError("Select a flock that had already arrived on this date.")
+            raise ValueError("Selecciona una parvada que ya hubiera llegado en esta fecha.")
         before, other = conn.execute("""
             SELECT COALESCE(SUM(CASE WHEN log_date < ? THEN deaths END), 0),
                    COALESCE(SUM(CASE WHEN log_date != ? THEN deaths END), 0)
             FROM daily_log WHERE module=?
         """, (day.isoformat(), day.isoformat(), module)).fetchone()
         if eggs > (flock[0] - before) * 1.1:
-            raise ValueError("The egg count exceeds the collection limit for the hens alive on this day.")
+            raise ValueError("El conteo de huevos supera el límite de recolección para las gallinas vivas en este día.")
         if deaths > flock[0] - other:
-            raise ValueError("Recorded deaths would exceed the flock size.")
+            raise ValueError("Las muertes registradas superarían el tamaño de la parvada.")
         previous = _row(conn, module, day.isoformat())
         if _revision(previous) != data.get("revision"):
-            raise ValueError("This day's entry has changed. Reopen it to review the saved figures.")
+            raise ValueError("El registro de este día cambió. Vuelve a abrirlo para revisar las cifras guardadas.")
         conn.execute("""
             INSERT INTO daily_log(module,log_date,eggs_collected,eggs_rejected,deaths,feed_kg,entered_by,notes)
             VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(log_date,module) DO UPDATE SET
@@ -141,17 +142,17 @@ def flock_overview(_data):
 def record_beds(data):
     day = _date(data, "log_date")
     if day > date.today():
-        raise ValueError("Bed activity must be dated today or earlier.")
+        raise ValueError("La actividad en camas debe tener fecha de hoy o anterior.")
     beds = data.get("beds")
     if (not isinstance(beds, list) or not 1 <= len(beds) <= len(BEDS)
             or any(b not in BEDS for b in beds) or len(set(beds)) != len(beds)):
-        raise ValueError("Select one or more distinct beds in the field block.")
+        raise ValueError("Selecciona una o más camas distintas del bloque de campo.")
     activity = data.get("activity")
     if activity not in ACTIVITIES:
-        raise ValueError("Choose a valid bed activity.")
+        raise ValueError("Elige una actividad válida para las camas.")
     qty = _weight(data, "quantity_kg")
     if qty and activity != "Cosecha":
-        raise ValueError("Record harvested weight with a harvest activity.")
+        raise ValueError("Registra el peso cosechado con una actividad de cosecha.")
     crop = _text(data, "crop", limit=100)
     notes = _text(data, "notes")
     db.executemany("INSERT INTO bed_log(log_date,bed,activity,crop,quantity_kg,notes) VALUES(?,?,?,?,?,?)",
@@ -162,10 +163,10 @@ def record_beds(data):
 def bed_overview(data):
     selected = data.get("bed") or ""
     if selected and selected not in BEDS:
-        raise ValueError("Choose a valid bed.")
+        raise ValueError("Elige una cama válida.")
     offset = data.get("offset", 0)
     if type(offset) is not int or not 0 <= offset <= 2_000_000_000:
-        raise ValueError("Choose a valid page.")
+        raise ValueError("Elige una página válida.")
     where, params = (" WHERE bed=?", (selected,)) if selected else ("", ())
     with db.connect() as conn:
         conn.row_factory = sqlite3.Row
@@ -186,7 +187,7 @@ def bed_overview(data):
 def production_performance(data):
     window = data.get("window", "30")
     if window not in ("7", "30", "all"):
-        raise ValueError("Choose 7 days, 30 days or all records.")
+        raise ValueError("Elige 7 días, 30 días o todos los registros.")
     settings = get_settings()
     daily = metrics.production_daily(settings)
     end = pd.Timestamp(date.today())

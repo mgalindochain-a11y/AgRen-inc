@@ -4,8 +4,34 @@
     {
       "name": "agren",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["start"],
+      "runtimeArgs": [
+        "start"
+      ],
       "port": 5173
+    },
+    {
+      "name": "agren-alt",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "start",
+        "--",
+        "--planner-port",
+        "5181"
+      ],
+      "port": 5181
+    },
+    {
+      "name": "agren-scratch",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "AGREN_DB=/private/tmp/claude-501/s/510359772615/scratchpad/operator-test.db",
+        "npm",
+        "start",
+        "--",
+        "--planner-port",
+        "5182"
+      ],
+      "port": 5182
     }
   ]
 }

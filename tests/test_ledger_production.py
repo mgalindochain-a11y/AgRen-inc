@@ -31,10 +31,10 @@ def test_flock_day_revision_and_shared_metrics():
     assert service.record_daily(payload) == {"updated": False}
     read = service.read_entry(payload)
     assert read["entry"]["eggs_collected"] == 14
-    with pytest.raises(ValueError, match="changed"):
+    with pytest.raises(ValueError, match="cambió"):
         service.record_daily(collection(eggs_collected=12))
     assert service.record_daily(collection(eggs_collected=12, revision=read["revision"])) == {"updated": True}
-    with pytest.raises(ValueError, match="changed"):
+    with pytest.raises(ValueError, match="cambió"):
         service.record_daily(collection(eggs_collected=10, revision=read["revision"]))
     assert db.scalar("SELECT COUNT(*) FROM daily_log") == 1
     assert metrics.production_daily().iloc[0]["sellable"] == 11
@@ -46,11 +46,11 @@ def test_entry_bounds_include_later_deaths_and_existing_logged_days():
     new_flock()
     service.record_daily(collection(deaths=8))
     previous = (date.today() - timedelta(days=1)).isoformat()
-    with pytest.raises(ValueError, match="deaths"):
+    with pytest.raises(ValueError, match="muertes"):
         service.record_daily(collection(log_date=previous, deaths=13))
-    with pytest.raises(ValueError, match="Rejected"):
+    with pytest.raises(ValueError, match="rechazados"):
         service.record_daily(collection(log_date=previous, eggs_rejected=15))
-    with pytest.raises(ValueError, match="arrived"):
+    with pytest.raises(ValueError, match="llegado"):
         service.record_daily(collection(log_date=(date.today() - timedelta(days=8)).isoformat()))
     service.record_daily(collection(log_date=previous, eggs_collected=18))
     result = service.flock_overview({})

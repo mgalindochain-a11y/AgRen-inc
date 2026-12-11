@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#214837">
-  <title>AgRen · Farm overview</title>
+  <title>AgRen · Panorama</title>
   <link rel="icon" href="/grain.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/style.css">
   <link rel="stylesheet" href="/src/operations.css">
@@ -12,18 +12,21 @@
   <link rel="stylesheet" href="/src/forecast.css">
   <link rel="stylesheet" href="/src/enterprise.css">
   <link rel="stylesheet" href="/src/brief.css">
+  <link rel="stylesheet" href="/src/units.css">
+  <link rel="stylesheet" href="/src/setup.css">
+  <link rel="stylesheet" href="/src/operator.css">
 </head>
 <body>
-  <a href="#content" class="skip-link">Skip to content</a>
+  <a href="#content" class="skip-link">Saltar al contenido</a>
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="#overview" aria-label="AgRen overview"><img src="/grain.svg" alt="" width="36" height="36">AgRen</a>
-      <nav id="main-nav" aria-label="Workspace"></nav>
-      <button id="brief-action" class="secondary-btn" type="button">Farm brief</button>
+      <a class="brand" href="#overview" aria-label="Panorama de AgRen"><img src="/grain.svg" alt="" width="36" height="36">AgRen</a>
+      <nav id="main-nav" aria-label="Espacio de trabajo"></nav>
+      <button id="brief-action" class="secondary-btn" type="button">Ficha de la granja</button>
     </div>
   </header>
   <main id="content" tabindex="-1"></main>
-  <footer class="site-footer"><span>AgRen <i> / </i> Farm workspace</span><span><i class="status-dot"></i><span id="storage-status">Local workspace</span></span></footer>
+  <footer class="site-footer"><span>AgRen <i> / </i> Espacio de trabajo de la granja</span><span><i class="status-dot"></i><span id="storage-status">Espacio de trabajo local</span></span></footer>
   <div id="notice" role="status" aria-live="polite"></div>
   <script type="module" src="/src/main.js"></script>
 </body>

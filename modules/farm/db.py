@@ -100,6 +100,71 @@ CREATE TABLE IF NOT EXISTS cash_movements (
     is_demo     INTEGER NOT NULL DEFAULT 0
 );
 
+-- Operator capture, fed by the project setup (projects/<id>.json).
+-- Each egg collection is timed; the day's totals roll up into daily_log.
+CREATE TABLE IF NOT EXISTS egg_collections (
+    id           INTEGER PRIMARY KEY,
+    project      TEXT NOT NULL,
+    module       TEXT NOT NULL,
+    collected_at TEXT NOT NULL,
+    eggs         INTEGER NOT NULL CHECK (eggs >= 0),
+    rejected     INTEGER NOT NULL DEFAULT 0 CHECK (rejected >= 0),
+    entered_by   TEXT,
+    notes        TEXT,
+    is_demo      INTEGER NOT NULL DEFAULT 0,
+    created_at   TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Grow-out lines (broilers, pigs): intakes, deaths, feed and sales per group.
+CREATE TABLE IF NOT EXISTS batch_events (
+    id         INTEGER PRIMARY KEY,
+    project    TEXT NOT NULL,
+    line       TEXT NOT NULL,
+    grp        TEXT NOT NULL,
+    event_date TEXT NOT NULL,
+    event      TEXT NOT NULL CHECK (event IN ('intake', 'deaths', 'feed', 'sale')),
+    heads      INTEGER NOT NULL DEFAULT 0 CHECK (heads >= 0),
+    kg         REAL NOT NULL DEFAULT 0 CHECK (kg >= 0),
+    amount     REAL NOT NULL DEFAULT 0 CHECK (amount >= 0),
+    entered_by TEXT,
+    notes      TEXT,
+    is_demo    INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS harvests (
+    id           INTEGER PRIMARY KEY,
+    project      TEXT NOT NULL,
+    line         TEXT,
+    product      TEXT NOT NULL,
+    harvest_date TEXT NOT NULL,
+    quantity     REAL NOT NULL CHECK (quantity >= 0),
+    unit         TEXT NOT NULL,
+    kg           REAL NOT NULL DEFAULT 0 CHECK (kg >= 0),
+    zone         TEXT,
+    entered_by   TEXT,
+    notes        TEXT,
+    is_demo      INTEGER NOT NULL DEFAULT 0,
+    created_at   TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- The day's work: planned tasks, then what was done and how long it took.
+CREATE TABLE IF NOT EXISTS farm_tasks (
+    id          INTEGER PRIMARY KEY,
+    project     TEXT NOT NULL,
+    task_date   TEXT NOT NULL,
+    title       TEXT NOT NULL,
+    zone        TEXT,
+    line        TEXT,
+    assigned_to TEXT,
+    status      TEXT NOT NULL DEFAULT 'planned' CHECK (status IN ('planned', 'done', 'skipped')),
+    hours       REAL CHECK (hours IS NULL OR hours >= 0),
+    report      TEXT,
+    is_demo     INTEGER NOT NULL DEFAULT 0,
+    created_at  TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at  TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Weekly estimate of the owner's hours on this business.
 CREATE TABLE IF NOT EXISTS owner_hours (
     week_start TEXT PRIMARY KEY,
@@ -108,7 +173,10 @@ CREATE TABLE IF NOT EXISTS owner_hours (
 );
 """
 
-DATA_TABLES = ["flocks", "daily_log", "bed_log", "customers", "sales", "cash_movements", "owner_hours"]
+DATA_TABLES = ["flocks", "daily_log", "bed_log", "customers", "sales", "cash_movements", "owner_hours",
+               "egg_collections", "batch_events", "harvests", "farm_tasks"]
+# Columns added after the first release; init() adds them to older files.
+ADDED_COLUMNS = {"cash_movements": {"project": "TEXT", "line": "TEXT", "concept": "TEXT"}}
 
 
 def connect() -> sqlite3.Connection:
@@ -122,6 +190,11 @@ def connect() -> sqlite3.Connection:
 def init() -> None:
     with connect() as conn:
         conn.executescript(SCHEMA)
+        for table, columns in ADDED_COLUMNS.items():
+            present = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+            for name, kind in columns.items():
+                if name not in present:
+                    conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind}")
 
 
 def execute(sql: str, params: Iterable[Any] = ()) -> int:
@@ -159,7 +232,8 @@ def clear_demo_data(conn: Optional[sqlite3.Connection] = None) -> None:
         with connect() as transaction:
             clear_demo_data(transaction)
         return
-    for table in ["sales", "daily_log", "bed_log", "cash_movements", "owner_hours"]:
+    for table in ["sales", "daily_log", "bed_log", "cash_movements", "owner_hours",
+                  "egg_collections", "batch_events", "harvests", "farm_tasks"]:
         conn.execute(f"DELETE FROM {table} WHERE is_demo = 1")
     # A real sale or daily observation may reference a sample customer or flock.
     conn.execute("""DELETE FROM customers WHERE is_demo = 1 AND NOT EXISTS

@@ -1,4 +1,4 @@
-import { forecast, scenarios } from './model.js'
+import { forecast, scenarioText } from './model.js'
 import { forecastStartMonth } from './forecast.js'
 import { openLogForm } from './operations.js'
 import { icon, number, money, shifted, dateLabel } from './ui.js'
@@ -16,10 +16,10 @@ function daily(logs, kind, end, days) {
 const sum = rows => rows.reduce((total, row) => total + row.amount, 0)
 
 function changeLabel(current, previous) {
-  if (!previous) return 'No prior volume to compare'
+  if (!previous) return 'Sin volumen previo para comparar'
   const delta = (current / previous - 1) * 100
   return '<span class="delta ' + (delta < 0 ? 'down' : '') + '">' + icon(delta < 0 ? 'arrowDown' : 'arrowUp', 12) +
-    (Math.abs(delta) < 0.1 ? '0' : Math.abs(delta).toFixed(1)) + '%</span> vs. prior week'
+    (Math.abs(delta) < 0.1 ? '0' : Math.abs(delta).toFixed(1)) + '%</span> vs. semana anterior'
 }
 function metric(glyph, tint, label, value, unit, detail) {
   return '<div class="metric"><div class="metric-top"><i class="icon-tile ' + tint + '">' + icon(glyph, 17) +
@@ -42,7 +42,7 @@ function chartSVG(data, prior, unit) {
   const small = matchMedia('(max-width: 660px)').matches
   const left = small ? 33 : 39, right = small ? 359 : 653, top = 11, bottom = 137
   const values = [...data, ...prior].filter(row => row.recorded).map(row => row.amount)
-  if (!values.length) return '<p class="no-series">No production entries in these two weeks.</p>'
+  if (!values.length) return '<p class="no-series">Sin registros de producción en estas dos semanas.</p>'
   const min = Math.min(...values), max = Math.max(...values)
   const rawStep = Math.max(1, (max - min) / 3)
   const order = 10 ** Math.floor(Math.log10(rawStep))
@@ -58,10 +58,10 @@ function chartSVG(data, prior, unit) {
     grid += '<line x1="' + left + '" x2="' + right + '" y1="' + y(tick) + '" y2="' + y(tick) + '" stroke="#e4e5dc" stroke-dasharray="3 5"/>' +
       '<text x="' + (left - 10) + '" y="' + (y(tick) + 3.5) + '" text-anchor="end">' + number(tick) + '</text>'
   }
-  const observation = row => row.recorded ? number(row.amount) + ' ' + unit + ' logged' : 'No entry'
-  const detail = i => dateLabel(data[i].date) + ' · ' + observation(data[i]) + '. Prior week · ' + observation(prior[i]) + '.'
+  const observation = row => row.recorded ? number(row.amount) + ' ' + unit + ' registrados' : 'Sin registro'
+  const detail = i => dateLabel(data[i].date) + ' · ' + observation(data[i]) + '. Semana anterior · ' + observation(prior[i]) + '.'
   const area = segments(current).map(group => '<path d="' + seriesPath(group) + ' L' + group.at(-1).x + ' ' + bottom + ' L' + group[0].x + ' ' + bottom + ' Z" fill="url(#area)"/>').join('')
-  return '<svg class="production-svg" viewBox="0 0 ' + (right + 24) + ' 169" role="group" aria-label="Daily recorded ' + unit + ', current and previous week">' +
+  return '<svg class="production-svg" viewBox="0 0 ' + (right + 24) + ' 169" role="group" aria-label="' + unit + ' registrados por día, semana actual y anterior">' +
     '<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#819d6b" stop-opacity=".37"/><stop offset="100%" stop-color="#add09c" stop-opacity=".05"/></linearGradient></defs>' +
     grid + area +
     '<path d="' + segments(previous).map(seriesPath).join(' ') + '" fill="none" stroke="#bd9e60" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>' +
@@ -76,12 +76,12 @@ function productionPanel(ctx) {
   const crop = chartView.kind === 'crop'
   const rows = daily(ctx.state.logs, chartView.kind, ctx.today, 7)
   const prior = daily(ctx.state.logs, chartView.kind, shifted(ctx.today, -7), 7)
-  return '<div class="panel-inside"><div class="panel-head"><div><h2 class="section-title">Production trend</h2><p>Daily ' +
-    (crop ? 'harvest in kilograms' : 'egg collections') + ' · last 7 days</p></div>' +
-    '<div class="segmented" role="group" aria-label="Production type"><button data-kind="eggs" aria-pressed="' + !crop +
-    '">Eggs</button><button data-kind="crop" aria-pressed="' + crop + '">Crops</button></div></div>' +
-    '<div class="legend"><span><i></i>This week</span><span><i class="prior"></i>Prior week</span></div>' +
-    '<div class="graph">' + chartSVG(rows, prior, crop ? 'kg' : 'eggs') + '<div class="graph-tip" hidden></div></div></div>'
+  return '<div class="panel-inside"><div class="panel-head"><div><h2 class="section-title">Tendencia de producción</h2><p>' +
+    (crop ? 'Cosecha diaria en kilogramos' : 'Recolección diaria de huevos') + ' · últimos 7 días</p></div>' +
+    '<div class="segmented" role="group" aria-label="Tipo de producción"><button data-kind="eggs" aria-pressed="' + !crop +
+    '">Huevos</button><button data-kind="crop" aria-pressed="' + crop + '">Cultivos</button></div></div>' +
+    '<div class="legend"><span><i></i>Esta semana</span><span><i class="prior"></i>Semana anterior</span></div>' +
+    '<div class="graph">' + chartSVG(rows, prior, crop ? 'kg' : 'huevos') + '<div class="graph-tip" hidden></div></div></div>'
 }
 function prepareChart(root, ctx) {
   const panel = root.querySelector('#production-chart')
@@ -104,9 +104,9 @@ function revenuePanel(model) {
   const total = model.totals
   const tomatoSales = total.cropKg ? total.cropRevenue * total.tomatoKg / total.cropKg : 0
   const parts = [
-    { name: 'Eggs', value: total.eggRevenue, color: '#366046' },
-    { name: 'Tomatoes', value: tomatoSales, color: '#9ca778' },
-    { name: 'Leafy greens', value: total.cropRevenue - tomatoSales, color: '#d1b57d' },
+    { name: 'Huevos', value: total.eggRevenue, color: '#366046' },
+    { name: 'Jitomates', value: tomatoSales, color: '#9ca778' },
+    { name: 'Hortalizas de hoja', value: total.cropRevenue - tomatoSales, color: '#d1b57d' },
   ]
   let cursor = 0
   const conic = parts.map(({ value, color }) => {
@@ -114,29 +114,29 @@ function revenuePanel(model) {
     cursor += total.revenue ? value / total.revenue * 100 : 0
     return color + ' ' + start + '% ' + cursor + '%'
   })
-  return '<div class="panel-inside"><div class="panel-head"><div><h2 class="section-title">Revenue mix</h2><p>Annual projection · ' + scenarios[model.scenario].label +
-    ' case</p></div><a class="icon-link" href="#forecast" aria-label="Open financial model">' + icon('arrowUp', 17) + '</a></div>' +
+  return '<div class="panel-inside"><div class="panel-head"><div><h2 class="section-title">Composición de ingresos</h2><p>Proyección anual · caso ' + scenarioText[model.scenario].label.toLowerCase() +
+    '</p></div><a class="icon-link" href="#forecast" aria-label="Abrir el modelo financiero">' + icon('arrowUp', 17) + '</a></div>' +
     '<div class="mix-body"><div class="donut" aria-hidden="true" style="background:' +
-    (total.revenue ? 'conic-gradient(' + conic.join(',') + ')' : '#ddd') + '"><div><span>Annual</span><strong>MXN</strong></div></div>' +
+    (total.revenue ? 'conic-gradient(' + conic.join(',') + ')' : '#ddd') + '"><div><span>Anual</span><strong>MXN</strong></div></div>' +
     '<ul class="mix-list">' + parts.map(part => '<li><i style="background:' + part.color + '"></i><span>' + part.name + '</span><strong>' +
       (total.revenue ? Math.round(100 * part.value / total.revenue) : 0) + '%</strong></li>').join('') + '</ul></div></div>'
 }
 
 function recentPanel(logs, live) {
   const sorted = [...logs].reverse().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4)
-  return '<div class="panel-inside"><div class="panel-head"><h2 class="section-title">Recent production</h2><a class="text-link" href="' + (live ? '#ledger' : '#ledger/records') + '">All records ' +
-    icon('arrowRight', 15) + '</a></div><table class="recent-table"><thead><tr><th>Product</th><th>Location</th><th>Recorded</th><th>Output</th></tr></thead><tbody>' +
+  return '<div class="panel-inside"><div class="panel-head"><h2 class="section-title">Producción reciente</h2><a class="text-link" href="' + (live ? '#ledger' : '#ledger/records') + '">Todos los registros ' +
+    icon('arrowRight', 15) + '</a></div><table class="recent-table"><thead><tr><th>Producto</th><th>Ubicación</th><th>Fecha</th><th>Producción</th></tr></thead><tbody>' +
     sorted.map(row => '<tr><td><span class="record-name"><i class="icon-tile ' + (row.kind === 'eggs' ? 'ochre' : 'sage') + '">' +
       icon(row.kind === 'eggs' ? 'egg' : 'sprout', 15) + '</i>' + esc(row.product) + '</span></td><td>' + esc(row.location) + '</td><td>' + dateLabel(row.date) +
       '</td><td>' + number(row.quantity) + ' ' + esc(row.unit) + '</td></tr>').join('') + '</tbody></table></div>'
 }
 function followUps(contacts) {
   const next = contacts.filter(contact => contact.followUp && contact.stage !== 'Closed').sort((a, b) => a.followUp.localeCompare(b.followUp)).slice(0, 3)
-  return '<div class="panel-inside"><div class="panel-head"><h2 class="section-title">Next follow-ups</h2><a class="icon-link" href="#contacts" aria-label="View contacts">' +
+  return '<div class="panel-inside"><div class="panel-head"><h2 class="section-title">Próximos seguimientos</h2><a class="icon-link" href="#contacts" aria-label="Ver contactos">' +
     icon('arrowUp', 17) + '</a></div><ul class="follow-list">' + (next.length ? next.map(contact =>
       '<li><time datetime="' + esc(contact.followUp) + '"><small>' + dateLabel(contact.followUp, { month: 'short' }) + '</small>' +
       dateLabel(contact.followUp, { day: 'numeric' }) + '</time><div><strong>' + esc(contact.name) + '</strong><p>' + esc(contact.nextStep || contact.interest) + '</p></div></li>').join('') :
-      '<li>Follow-ups will appear here when scheduled.</li>') + '</ul></div>'
+      '<li>Los seguimientos aparecerán aquí cuando los programes.</li>') + '</ul></div>'
 }
 export function renderOverview(root, ctx) {
   const { logs, contacts, scenario, assumptions } = ctx.state
@@ -146,19 +146,19 @@ export function renderOverview(root, ctx) {
   const weeklyMetric = (rows, kind, glyph, tint, label, unit) => {
     const hasRecords = rows.some(row => row.recorded)
     const amount = sum(rows)
-    const detail = hasRecords ? changeLabel(amount, sum(daily(logs, kind, lastWeek, 7))) : 'No entries this week'
+    const detail = hasRecords ? changeLabel(amount, sum(daily(logs, kind, lastWeek, 7))) : 'Sin registros esta semana'
     return metric(glyph, tint, label, hasRecords ? number(amount) : '—', unit, detail)
   }
   const active = contacts.filter(contact => contact.stage !== 'Closed')
-  root.innerHTML = '<section class="hero"><div class="hero-art" role="img" aria-label="Engraving of a farm and cultivated fields"></div><div class="hero-copy">' +
-    '<p class="hero-status"><i></i> Pre-incorporation · ' + (ctx.live ? (ctx.live.demo ? 'Demo ledger' : 'Farm ledger') : 'Offline planning records') +
-    '</p><h1>Farm overview</h1><p class="hero-date">Valle de Bravo · ' + dateLabel(ctx.today, { month: 'long', day: 'numeric', year: 'numeric' }) +
-    '</p><div class="hero-actions"><button type="button" id="quick-log">' + icon('plus', 15) + ' Log production</button><a href="#enterprise">Enterprise plan ' + icon('arrowRight', 15) +
+  root.innerHTML = '<section class="hero"><div class="hero-art" role="img" aria-label="Grabado de una granja y campos cultivados"></div><div class="hero-copy">' +
+    '<p class="hero-status"><i></i> Preconstitución · ' + (ctx.live ? (ctx.live.demo ? 'Bitácora de ejemplo' : 'Bitácora') : 'Registros de planeación sin conexión') +
+    '</p><h1>Panorama de la granja</h1><p class="hero-date">Valle de Bravo · ' + dateLabel(ctx.today, { month: 'long', day: 'numeric', year: 'numeric' }) +
+    '</p><div class="hero-actions"><button type="button" id="quick-log">' + icon('plus', 15) + ' Registrar producción</button><a href="#enterprise">Plan empresarial ' + icon('arrowRight', 15) +
     '</a></div></div></section><div class="metrics">' +
-    weeklyMetric(collections, 'eggs', 'egg', 'ochre', 'Eggs this week', 'eggs') +
-    weeklyMetric(harvests, 'crop', 'sprout', 'sage', 'Harvest this week', 'kg') +
-    metric('chart', 'clay', 'Projected revenue', money(model.totals.revenue), '', scenarios[scenario].label + ' case · 12 months · MXN') +
-    metric('users', 'lavender', 'Active contacts', number(active.length), '', active.filter(c => c.kind === 'investor').length + ' investors · ' + active.filter(c => c.kind === 'client').length + ' clients') +
+    weeklyMetric(collections, 'eggs', 'egg', 'ochre', 'Huevos esta semana', 'huevos') +
+    weeklyMetric(harvests, 'crop', 'sprout', 'sage', 'Cosecha esta semana', 'kg') +
+    metric('chart', 'clay', 'Ingresos proyectados', money(model.totals.revenue), '', 'Caso ' + scenarioText[scenario].label.toLowerCase() + ' · 12 meses · MXN') +
+    metric('users', 'lavender', 'Contactos activos', number(active.length), '', active.filter(c => c.kind === 'investor').length + ' inversionistas · ' + active.filter(c => c.kind === 'client').length + ' clientes') +
     '</div><div class="overview-grid"><section class="panel" id="production-chart"></section><section class="panel">' + revenuePanel(model) +
     '</section><section class="panel">' + recentPanel(logs, ctx.live) + '</section><section class="panel">' + followUps(contacts) + '</section></div>'
   root.querySelector('#quick-log').onclick = () => {

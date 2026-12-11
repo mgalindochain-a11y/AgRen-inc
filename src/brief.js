@@ -1,24 +1,25 @@
-import { assumptionFields, forecast, scenarios } from './model.js'
+import { assumptionFields, forecast, scenarios, scenarioText } from './model.js'
 import { assumptionSource, forecastStartMonth } from './forecast.js'
+import { structureLabel } from './enterprise.js'
 import { escape } from './record-form.js'
 import { recordOrigin } from './scaffold.js'
 
-const money = new Intl.NumberFormat('en-MX', {
+const money = new Intl.NumberFormat('es-MX', {
   style: 'currency', currency: 'MXN', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0
 })
-const amount = new Intl.NumberFormat('en', { maximumFractionDigits: 3 })
-const date = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-const month = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+const amount = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 3 })
+const date = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const month = new Intl.DateTimeFormat('es-MX', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 
 function calendarDate(value) {
   return new Date(value + 'T12:00:00Z')
 }
 
 const sourceLabels = {
-  demo: 'Illustrative sample',
-  ledger: 'Farm ledger',
-  imported: 'Imported farm log',
-  manual: 'Manual entry'
+  demo: 'Datos de ejemplo ilustrativos',
+  ledger: 'Bitácora',
+  imported: 'Bitácora importada',
+  manual: 'Captura manual'
 }
 
 function ledgerProduction(ctx) {
@@ -27,15 +28,15 @@ function ledgerProduction(ctx) {
   const expectedSource = ctx.live ? (ctx.live.demo ? 'demo' : 'ledger') : 'imported'
   const logs = ctx.state.logs.filter(record => recordOrigin(record) === expectedSource
     && record.date >= snapshot.fromDate && record.date <= snapshot.asOf)
-  const quantities = [['eggs', 'eggs collected'], ['crop', 'kg of crops harvested']].flatMap(([kind, unit]) => {
+  const quantities = [['eggs', 'huevos recolectados'], ['crop', 'kg de cultivos cosechados']].flatMap(([kind, unit]) => {
     const records = logs.filter(record => record.kind === kind)
     if (!records.length) return []
     const total = records.reduce((sum, row) => sum + row.quantity, 0)
     return [amount.format(total) + ' ' + unit]
   })
-  return `<section><h3>${expectedSource === 'demo' ? 'Sample production' : 'Recorded production'}</h3>
+  return `<section><h3>${expectedSource === 'demo' ? 'Producción de ejemplo' : 'Producción registrada'}</h3>
     <p class="brief-detail">${date.format(calendarDate(snapshot.fromDate))} – ${date.format(calendarDate(snapshot.asOf))} · ${sourceLabels[expectedSource]}</p>
-    <p>${quantities.length ? quantities.join(' and ') + '.' : 'No production entries in this period.'}</p></section>`
+    <p>${quantities.length ? quantities.join(' y ') + '.' : 'Sin registros de producción en este periodo.'}</p></section>`
 }
 
 function financialBrief(ctx) {
@@ -44,7 +45,7 @@ function financialBrief(ctx) {
   try {
     run = forecast(ctx.state.assumptions, key, forecastStartMonth(ctx.today))
   } catch {
-    return '<p>Open the financial model and update the saved assumptions to prepare the investor forecast.</p>'
+    return '<p>Abre el modelo financiero y actualiza los supuestos guardados para preparar la proyección para inversionistas.</p>'
   }
   const { totals, months } = run
   const period = [months[0], months.at(-1)].map(row => month.format(calendarDate(row.month + '-01'))).join(' – ')
@@ -54,19 +55,19 @@ function financialBrief(ctx) {
   const formation = ctx.state.enterprise?.workstreams.find(item => item.id === 'formation')
   const proposedStructure = formation?.details?.structure
   const structureLine = proposedStructure
-    ? `The team is reviewing the ${escape(proposedStructure.toLowerCase())} option.`
-    : 'The founders are evaluating how the farm will operate and receive capital.'
-  return `<p class="brief-intro">AgRen is seeking farm investment. Its September 2026 operating plan budgets sales of pasture-raised eggs by subscription and wholesale, with zero sales from the Huertas beds.</p>
+    ? `El equipo está revisando la opción de ${escape(structureLabel(proposedStructure).toLowerCase())}.`
+    : 'Los fundadores están evaluando cómo operará la granja y cómo recibirá capital.'
+  return `<p class="brief-intro">AgRen busca inversión para la granja. Su plan operativo de septiembre de 2026 presupuesta ventas de huevo de gallinas en pastoreo por suscripción y mayoreo, con ventas cero de las camas de Huertas.</p>
     ${ledgerProduction(ctx)}
-    <section><h3>Illustrative operating projection</h3><p class="brief-detail">${period} · ${scenarios[key].label} scenario · MXN</p>
-    <dl class="brief-measures"><div><dt>Annual revenue</dt><dd>${money.format(totals.revenue)}</dd></div>
-    <div><dt>Operating costs</dt><dd>${money.format(totals.cost)}</dd></div>
-    <div><dt>Operating profit</dt><dd>${money.format(totals.profit)}</dd></div></dl>
-    <p>Projected egg sales contribute ${money.format(totals.eggRevenue)} and projected crop sales contribute ${money.format(totals.cropRevenue)}. Operating profit is before financing, taxes and capital expenditure.</p></section>
-    <section><h3>Forecast assumptions</h3><p class="brief-detail">${assumptionSource(ctx.state)}</p>
+    <section><h3>Proyección operativa ilustrativa</h3><p class="brief-detail">${period} · escenario ${scenarioText[key].label.toLowerCase()} · MXN</p>
+    <dl class="brief-measures"><div><dt>Ingresos anuales</dt><dd>${money.format(totals.revenue)}</dd></div>
+    <div><dt>Costos operativos</dt><dd>${money.format(totals.cost)}</dd></div>
+    <div><dt>Utilidad operativa</dt><dd>${money.format(totals.profit)}</dd></div></dl>
+    <p>Las ventas proyectadas de huevo aportan ${money.format(totals.eggRevenue)} y las ventas proyectadas de cultivos aportan ${money.format(totals.cropRevenue)}. La utilidad operativa es antes de financiamiento, impuestos e inversión (capex).</p></section>
+    <section><h3>Supuestos de la proyección</h3><p class="brief-detail">${assumptionSource(ctx.state)}</p>
     <dl class="brief-assumptions">${inputs}</dl>
-    <p>${scenarios[key].description} All production is assumed to sell.</p></section>
-    <section><h3>Enterprise formation</h3><p>${structureLine} Discussions cover signing authority, invoicing and whether proposed funding takes the form of a loan, product presale or equity.</p></section>`
+    <p>${scenarioText[key].description} Se supone que toda la producción se vende.</p></section>
+    <section><h3>Constitución de la empresa</h3><p>${structureLine} Las conversaciones cubren la autoridad para firmar, la facturación y si el fondeo propuesto será un préstamo, una preventa de producto o capital.</p></section>`
 }
 
 function buyerBrief(ctx) {
@@ -97,13 +98,13 @@ function buyerBrief(ctx) {
     `<tr><th scope="row">${escape(item.product)}<small>${sourceLabels[item.source]}</small></th><td>${amount.format(item.total)} ${escape(item.unit)}</td>
       <td>${amount.format(item.lastQuantity)} ${escape(item.unit)}<small>${date.format(calendarDate(item.lastDate))}</small></td></tr>`
   ).join('')
-  return `<p class="brief-intro">AgRen is developing relationships with subscription and wholesale buyers. ${ctx.live?.demo ? 'The quantities below come from the demonstration ledger.' : 'Production is shown by product and source.'}</p>
-    <section><h3>Production ledger</h3><p class="brief-detail">${date.format(start)} – ${date.format(end)}</p>
-    ${rows ? `<table class="brief-output"><thead><tr><th scope="col">Product</th><th scope="col">Period total</th>
-      <th scope="col">Latest day</th></tr></thead><tbody>${rows}</tbody></table>`
-      : '<p>The farm has no production entries for this period.</p>'}
-    </section><section><h3>Purchasing enquiries</h3>
-    <p>Eggs are counted at collection. The farm must confirm saleable quantities, pack sizes, pricing and delivery dates before accepting an order.</p></section>`
+  return `<p class="brief-intro">AgRen está desarrollando relaciones con compradores de suscripción y mayoreo. ${ctx.live?.demo ? 'Las cantidades de abajo provienen de la bitácora de ejemplo.' : 'La producción se muestra por producto y fuente.'}</p>
+    <section><h3>Bitácora de producción</h3><p class="brief-detail">${date.format(start)} – ${date.format(end)}</p>
+    ${rows ? `<table class="brief-output"><thead><tr><th scope="col">Producto</th><th scope="col">Total del periodo</th>
+      <th scope="col">Último día</th></tr></thead><tbody>${rows}</tbody></table>`
+      : '<p>La granja no tiene registros de producción en este periodo.</p>'}
+    </section><section><h3>Consultas de compra</h3>
+    <p>Los huevos se cuentan al recolectarlos. La granja debe confirmar cantidades vendibles, presentaciones, precios y fechas de entrega antes de aceptar un pedido.</p></section>`
 }
 
 export function openBrief(ctx) {
@@ -113,21 +114,21 @@ export function openBrief(ctx) {
   const dialog = document.createElement('dialog')
   dialog.className = 'brief-dialog'
   dialog.setAttribute('aria-labelledby', 'brief-title')
-  dialog.innerHTML = `<div class="brief-tools"><div role="group" class="brief-tabs" aria-label="Brief audience">
-    <button type="button" data-audience="investors">Investors</button>
-    <button type="button" data-audience="buyers">Buyers</button></div>
-    <div class="brief-actions"><button type="button" data-print class="primary-btn">Print / save PDF</button>
-    <button type="button" data-close class="brief-close" aria-label="Close farm brief">×</button></div></div>
+  dialog.innerHTML = `<div class="brief-tools"><div role="group" class="brief-tabs" aria-label="Destinatario de la ficha">
+    <button type="button" data-audience="investors">Inversionistas</button>
+    <button type="button" data-audience="buyers">Compradores</button></div>
+    <div class="brief-actions"><button type="button" data-print class="primary-btn">Imprimir / guardar PDF</button>
+    <button type="button" data-close class="brief-close" aria-label="Cerrar la ficha de la granja">×</button></div></div>
     <article class="brief-paper"></article>`
   const render = audience => {
     dialog.querySelectorAll('[data-audience]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.audience === audience))
     })
     dialog.querySelector('.brief-paper').innerHTML = `<header><div class="brief-brand">AgRen</div>
-      <h2 id="brief-title">${audience === 'buyers' ? 'Buyer brief' : 'Investor brief'}</h2>
-      <p class="brief-date">Pre-incorporation farm project · ${date.format(calendarDate(ctx.today))}${ctx.ledgerOffline ? ' · Offline planning records' : ''}</p>
+      <h2 id="brief-title">${audience === 'buyers' ? 'Ficha para compradores' : 'Ficha para inversionistas'}</h2>
+      <p class="brief-date">Proyecto de granja en preconstitución · ${date.format(calendarDate(ctx.today))}${ctx.ledgerOffline ? ' · Registros de planeación sin conexión' : ''}</p>
       </header>${audience === 'buyers' ? buyerBrief(ctx) : financialBrief(ctx)}
-      <footer>${audience === 'buyers' ? 'Availability and delivery dates are confirmed by the farm before each order.' : 'Financial figures are scenario projections from editable assumptions.'}</footer>`
+      <footer>${audience === 'buyers' ? 'La granja confirma la disponibilidad y las fechas de entrega antes de cada pedido.' : 'Las cifras financieras son proyecciones por escenario a partir de supuestos editables.'}</footer>`
   }
   render('investors')
   dialog.querySelectorAll('[data-audience]').forEach(button => button.addEventListener('click', () => render(button.dataset.audience)))

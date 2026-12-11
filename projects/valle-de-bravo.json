@@ -1,0 +1,275 @@
+{
+  "id": "valle-de-bravo",
+  "name": "Granja Valle de Bravo",
+  "description": "Granja regenerativa en 2 ha rentadas por 6 años en San Simón, Valle de Bravo. Huevo de pastoreo de tres Egg Mobiles, pollo de engorda en nueve corrales móviles, cerdos alimentados con desperdicios, borregos que pastorean antes que los pollos, y camas de cultivo y larvas que sostienen el sistema.",
+  "status": "Preconstitución · Escenario base de la Ronda 1 (Control Maestro, 10 dic 2026)",
+  "currency": "MXN",
+  "start_month": "2026-11",
+  "horizon_months": 60,
+  "fiscal_year_start_month": 11,
+  "site": {"location": "San Simón, Valle de Bravo, Estado de México", "area_m2": 20000, "tenure": "rented", "lease_years": 6, "zones": []},
+  "parameters": {
+    "feed_price_per_kg": {"value": 13, "source": "plan", "note": "$520 por costal de 40 kg de alimento para ponedoras. Validar con el proveedor."},
+    "feed_savings": {"value": 0.15, "source": "investor", "note": "Las larvas y el pastoreo reducen 15% el alimento comprado."},
+    "days_per_month": {"value": 30.4, "source": "plan", "note": "Misma duración de mes que el modelo de Excel."}
+  },
+  "lines": [
+    {
+      "id": "eggs",
+      "name": "Huevo de pastoreo",
+      "template": "layer_flock",
+      "description": "Egg Mobiles de unas 400 gallinas que rotan sobre el pasto, cada una en su propia línea de pastoreo. El huevo se vende por membresía y mayoreo; las gallinas de desecho se venden en cada reposición.",
+      "links": ["La gallinaza fertiliza el pasto y las camas de cultivo", "Las larvas sustituyen parte del alimento", "La reposición es escalonada para que la oferta de huevo sea pareja"],
+      "cohorts": [
+        {"label": "Módulo 1", "hens": 397, "intake": "2026-11-24", "age_weeks": 12, "first_restock_shift": -4, "mortality_from": "2026-12", "status": "En la granja desde el 24 nov 2026. Conteo real al 10 dic 2026: 395 vivas — 397 colocadas, 2 aves débiles retiradas el 9 dic 2026 (confirmado por el fundador). La cohorte se mantiene en 397 colocadas (base de compra/reposición); la mortalidad modelada de 1% mensual se acumula desde diciembre, por lo que el conteo modelado de dic es 397 contra 395 real (-0.5%)."},
+        {"label": "Módulo 2", "hens": 400, "intake": "2027-01-29", "age_weeks": 12, "first_restock_shift": -3},
+        {"label": "Módulo 3", "hens": 400, "intake": "2027-02-26", "age_weeks": 12, "first_restock_shift": 0}
+      ],
+      "curves": {
+        "lay": [[0, 0], [16, 0], [18, 0.15], [20, 0.5], [22, 0.8], [24, 1], [65, 0.9], [85, 0.75]],
+        "feed": [[0, 0.65], [16, 0.8], [18, 1]]
+      },
+      "parameters": {
+        "mature_lay": {"value": 0.72, "source": "investor", "note": "Estándar de la industria; por confirmar con datos del Módulo 1 a esta altitud."},
+        "mortality_monthly": {"value": 0.01, "source": "investor", "note": "1% mensual."},
+        "feed_kg_day": {"value": 0.115, "source": "plan", "note": "Gallina adulta. Las pollitas comen 65–80% de esto según su edad."},
+        "health_per_hen_month": {"value": 4, "source": "plan", "note": ""},
+        "packaging_per_egg": {"value": 0.35, "source": "plan", "note": ""},
+        "maintenance_per_module_month": {"value": 500, "source": "plan", "note": ""},
+        "pullet_price": {"value": 120, "source": "plan", "note": "Pollita de 12 semanas."},
+        "freight_per_batch": {"value": 2000, "source": "plan", "note": ""},
+        "life_months": {"value": 16, "source": "investor", "note": "Reposición cada 16 meses aproximadamente, escalonada."},
+        "spent_hen_price": {"value": 100, "source": "investor", "note": "Se vende para caldo. La presentación del 1 dic usó $60."},
+        "membership_share": {"value": 0.70, "source": "investor", "note": "Aún sin comprobar: todavía no hay miembros de paga. La presentación del 1 dic usó 64%."},
+        "price_membership": {"value": 8, "source": "investor", "note": ""},
+        "price_wholesale": {"value": 5, "source": "investor", "note": "El excedente va a mayoreo."},
+        "no_intake_months": {"value": [7, 8, 9, 10], "source": "investor", "note": "Sin pollitas de julio a octubre (humedad)."}
+      },
+      "direct_costs": [
+        {"item": "Combustible de reparto", "value": 3466.6667, "per": "modules", "source": "plan", "from": "2027-01", "note": "$800 a la semana por Egg Mobile activo (× 52 ÷ 12). Con 3 módulos son $124,800 al año, como en el resumen para inversionistas."}
+      ],
+      "capex": [
+        {"item": "Egg Mobile 1 (recuperado), costo restante", "value": 50000, "month": "2026-12", "source": "plan", "note": "$63,000 en total, de los cuales $13,000 ya se gastaron en nidos y estructura (oct 2026, antes de que inicie este modelo)."},
+        {"item": "Egg Mobile 2", "value": 130000, "month": "2027-01", "source": "plan", "note": "Cotización final de materiales pendiente."},
+        {"item": "Egg Mobile 3", "value": 130000, "month": "2027-02", "source": "plan", "note": "Cotización final de materiales pendiente."},
+        {"item": "Malla eléctrica Premier1, energizador y flete", "value": 69603, "month": "2026-12", "source": "actual", "note": "Factura y flete reales, firmados a crédito y aún sin pagar al 10 dic 2026. Fecha de pago supuesta: 15 dic."},
+        {"item": "Pollitas iniciales, Módulo 1", "value": 49640, "month": "2026-11", "source": "actual", "note": "397 × $120 + flete. Anticipo de $13,000 pagado el 19 oct, saldo el 24 nov."},
+        {"item": "Pollitas iniciales, Módulo 2: anticipo", "value": 25000, "month": "2026-12", "source": "plan", "note": "50% el 29 dic; 400 × $120 + $2,000 de flete en total."},
+        {"item": "Pollitas iniciales, Módulo 2: saldo", "value": 25000, "month": "2027-01", "source": "plan", "note": "A la entrega, 29 ene."},
+        {"item": "Pollitas iniciales, Módulo 3: anticipo", "value": 25000, "month": "2027-01", "source": "plan", "note": "50% el 26 ene."},
+        {"item": "Pollitas iniciales, Módulo 3: saldo", "value": 25000, "month": "2027-02", "source": "plan", "note": "A la entrega, 26 feb."}
+      ],
+      "resources": {
+        "land_m2": {"value": null, "source": "pending", "note": "Pasto por Egg Mobile, incluido el descanso de rotación."},
+        "labour_hours_week": {"value": null, "source": "pending", "note": ""}
+      }
+    },
+    {
+      "id": "broilers",
+      "name": "Pollo de engorda en pastoreo",
+      "template": "batch_growout",
+      "product": "Pollo en canal",
+      "description": "Nueve corrales móviles de 50 aves en tres grupos de tres, escalonados con tres semanas de diferencia. Se procesan en un rastro autorizado y se venden en canal.",
+      "links": ["Los borregos pastorean antes que los corrales", "Los corrales fertilizan el pasto que dejan atrás"],
+      "groups": [
+        {"label": "Grupo 1 (3 corrales)", "units": 3, "first_intake": "2027-04-01"},
+        {"label": "Grupo 2 (3 corrales)", "units": 3, "first_intake": "2027-04-22"},
+        {"label": "Grupo 3 (3 corrales)", "units": 3, "first_intake": "2027-05-13"}
+      ],
+      "parameters": {
+        "heads_per_unit": {"value": 50, "source": "investor", "note": "Aves por corral."},
+        "cycle_weeks": {"value": 8, "source": "investor", "note": "Ciclos de 8 semanas."},
+        "rest_weeks": {"value": 1, "source": "plan", "note": "Una semana de descanso entre ciclos de 8 semanas (el libro del 1 dic usó 2)."},
+        "mortality": {"value": 0.05, "source": "investor", "note": "Por ciclo. Riesgo de ascitis por la altitud."},
+        "sale_kg_per_head": {"value": 2.2, "source": "plan", "note": "Peso en canal."},
+        "price_per_kg": {"value": 140, "source": "investor", "note": "Falta validar la demanda con restaurantes y miembros."},
+        "head_cost": {"value": 18, "source": "plan", "note": "Pollito de un día."},
+        "freight_per_batch": {"value": 0, "source": "plan", "note": ""},
+        "feed_kg_per_head": {"value": 5, "source": "plan", "note": "Mismo precio de alimento y ahorro por larvas que las gallinas."},
+        "slaughter_per_head": {"value": 30, "source": "plan", "note": "Cotización pendiente."},
+        "packing_per_head": {"value": 8, "source": "plan", "note": ""},
+        "no_intake_months": {"value": [8, 9], "source": "investor", "note": "Sin pollitos en agosto y septiembre. Un ciclo pospuesto reinicia el 1 de octubre más el escalonamiento del grupo."}
+      },
+      "capex": [
+        {"item": "9 corrales móviles y criadora", "value": 128000, "month": "2027-03", "source": "investor", "note": "3 grupos de 3 corrales a $36,000 por grupo, más una criadora de $20,000 con comederos. Excluido del flujo de efectivo del propio libro."}
+      ],
+      "resources": {
+        "land_m2": {"value": null, "source": "pending", "note": ""},
+        "labour_hours_week": {"value": null, "source": "pending", "note": ""}
+      }
+    },
+    {
+      "id": "pigs",
+      "name": "Cerdos",
+      "template": "batch_growout",
+      "product": "Cerdos en pie",
+      "description": "Lotes de cuatro cerdos que convierten desperdicios de cocina y huerta en carne, vendidos en pie.",
+      "links": ["Comen desperdicios de cocina y huerta", "Las larvas y el forraje reducen el alimento"],
+      "groups": [{"label": "Lote de 4", "units": 1, "first_intake": "2027-01-01"}],
+      "parameters": {
+        "heads_per_unit": {"value": 4, "source": "plan", "note": ""},
+        "cycle_weeks": {"value": 17.4, "source": "plan", "note": "Unos cuatro meses por lote."},
+        "rest_weeks": {"value": 0, "source": "plan", "note": ""},
+        "mortality": {"value": 0, "source": "plan", "note": ""},
+        "sale_kg_per_head": {"value": 100, "source": "plan", "note": "Peso en pie."},
+        "price_per_kg": {"value": 45, "source": "plan", "note": "En pie."},
+        "head_cost": {"value": 1190, "source": "plan", "note": "Lechón de 17 kg a $70/kg."},
+        "freight_per_batch": {"value": 240, "source": "plan", "note": "$600 por lote de 10, prorrateado."},
+        "feed_kg_per_head": {"value": 0, "source": "plan", "note": "Solo desperdicios (hervir todo lo que tenga carne o lácteos)."},
+        "slaughter_per_head": {"value": 0, "source": "plan", "note": ""},
+        "packing_per_head": {"value": 0, "source": "plan", "note": ""},
+        "no_intake_months": {"value": [], "source": "plan", "note": ""}
+      },
+      "capex": [
+        {"item": "Potrero y corrales de cerdos", "value": 10000, "month": "2027-01", "source": "plan", "note": ""},
+        {"item": "Primer lote de 4 lechones", "value": 5000, "month": "2027-01", "source": "plan", "note": "Los lotes siguientes se compran con las ventas (costo de reposición del lote)."}
+      ],
+      "resources": {
+        "land_m2": {"value": null, "source": "pending", "note": ""},
+        "labour_hours_week": {"value": null, "source": "pending", "note": ""}
+      }
+    },
+    {
+      "id": "sheep",
+      "name": "Borregos",
+      "template": "seasonal_output",
+      "starts": "2027-11",
+      "description": "Dos ovejas y un carnero pastorean antes que los corrales de pollos y se reproducen en la granja.",
+      "links": ["Pastorean antes que los corrales de pollos"],
+      "products": [
+        {"name": "Corderos", "unit": "cordero", "season": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+         "quantity_per_year": {"value": 2, "source": "plan", "note": "Deliberadamente bajo. Las ventas inician en nov 2027 y se reparten parejo durante el año."},
+         "price": {"value": 2500, "source": "plan", "note": "Confirmar con compradores."},
+         "variable_cost_per_unit": {"value": 0, "source": "plan", "note": "El cuidado de los borregos se registra abajo como costo mensual."}}
+      ],
+      "parameters": {},
+      "direct_costs": [
+        {"item": "Cuidado de borregos, 2 ovejas", "value": 100, "from": "2026-12", "to": "2027-01", "source": "plan", "note": "$50 por borrego al mes para sal mineral y veterinario."},
+        {"item": "Cuidado de borregos, 2 ovejas y carnero", "value": 150, "from": "2027-02", "source": "plan", "note": "$50 por borrego al mes."}
+      ],
+      "capex": [
+        {"item": "Corral de borregos (malla Premier1)", "value": 15633, "month": "2026-12", "source": "actual", "note": "Mismo pedido a crédito de Premier1 que el equipo de los Egg Mobile."},
+        {"item": "Rollo de malla para corral y 2 ovejas", "value": 12224, "month": "2026-12", "source": "actual", "note": "Pagado el 3 dic 2026."},
+        {"item": "Carnero", "value": 4000, "month": "2027-01", "source": "plan", "note": "Compra planeada para el 15 ene 2027."}
+      ],
+      "resources": {
+        "land_m2": {"value": null, "source": "pending", "note": ""},
+        "labour_hours_week": {"value": null, "source": "pending", "note": ""}
+      }
+    },
+    {
+      "id": "beds",
+      "name": "Huerta",
+      "template": "seasonal_output",
+      "description": "Camas de cultivo e invernadero fertilizados por las gallinas. Aún sin ventas proyectadas: una caja de verduras para miembros es una oportunidad.",
+      "links": ["Fertilizados con gallinaza y composta", "Los desperdicios alimentan a cerdos y larvas"],
+      "products": [],
+      "parameters": {},
+      "capex": [
+        {"item": "Semillas de zanahoria y calabaza", "value": 2000, "month": "2026-11", "source": "actual", "note": "Pagado en octubre."},
+        {"item": "Terminación del invernadero y camas, etapa 1", "value": 21920, "month": "2026-12", "source": "plan", "note": "$15,000 de invernadero + $6,920 de camas y forraje."},
+        {"item": "Camas, etapa 2, y semillas de temporada", "value": 16690, "month": "2027-01", "source": "plan", "note": "$6,920 de camas y forraje + $9,770 de semillas (US$500)."},
+        {"item": "Camas, etapa 3, riego por goteo, malla sombra y tutores", "value": 40896, "month": "2027-02", "source": "plan", "note": "$6,920 de camas y forraje + $33,976 de riego."}
+      ],
+      "resources": {
+        "land_m2": {"value": null, "source": "pending", "note": ""},
+        "labour_hours_week": {"value": null, "source": "pending", "note": ""}
+      }
+    },
+    {
+      "id": "larvae",
+      "name": "Larvas de mosca soldado negra",
+      "template": "seasonal_output",
+      "description": "Planta de larvas ya en operación en la granja. Convierte desperdicios en alimento. Su beneficio se refleja en el ahorro compartido de alimento; su costo de operación es un costo fijo compartido.",
+      "links": ["Alimenta a las gallinas (15% menos alimento comprado)", "Consume los desperdicios de la granja", "La frass (excremento de larvas) es un posible producto"],
+      "products": [],
+      "parameters": {},
+      "resources": {
+        "land_m2": {"value": null, "source": "pending", "note": ""},
+        "labour_hours_week": {"value": null, "source": "pending", "note": ""}
+      }
+    }
+  ],
+  "fixed_costs": [
+    {"item": "Nómina de campo (informal)", "value": 24000, "to": "2026-12", "source": "plan", "note": "3 trabajadores, $12,000 por quincena hasta que inicie la nómina formal."},
+    {"item": "Nómina de campo con prestaciones", "value": 37369.8, "from": "2027-01", "source": "plan", "note": "3 × $9,582 de salario mínimo + 30% de prestaciones (IMSS, Infonavit, aguinaldo, vacaciones)."},
+    {"item": "Administración", "value": 10000, "from": "2027-01", "source": "plan", "note": "Costo mensual total. El libro del 1 dic tenía $15,000 aquí."},
+    {"item": "Supervisión", "value": 5000, "from": "2027-01", "source": "plan", "note": "Costo mensual total. Con la nómina de campo y la administración: $628,438 al año, como en el resumen para inversionistas."},
+    {"item": "Renta del terreno", "value": 2750, "source": "plan", "note": "2 ha, contrato de 6 años."},
+    {"item": "Contabilidad", "value": 2500, "from": "2027-01", "source": "plan", "note": ""},
+    {"item": "Electricidad", "value": 1000, "from": "2026-12", "source": "plan", "note": ""},
+    {"item": "Agua", "value": 500, "from": "2026-12", "source": "plan", "note": ""},
+    {"item": "Internet", "value": 600, "source": "plan", "note": ""},
+    {"item": "Operación de la planta de larvas", "value": 1500, "source": "plan", "note": ""},
+    {"item": "Combustible y materiales de operación", "value": 3000, "from": "2026-12", "source": "plan", "note": "Combustible y materiales de operación de la granja. El libro del 1 dic tenía $4,000."},
+    {"item": "Seguro, impuestos y servicio del vehículo", "value": 1500, "from": "2027-01", "source": "plan", "note": "Camioneta aportada en especie, por lo que no hay pago de crédito. Junto con los demás conceptos da los $160,200 al año de otros costos fijos del resumen."},
+    {"item": "Redes sociales y publicidad", "value": 5000, "from": "2026-12", "to": "2027-05", "source": "plan", "note": "Campaña de lanzamiento."}
+  ],
+  "capex": [
+    {"item": "Reparación de la membrana del lago", "value": 3000, "month": "2026-11", "source": "actual", "note": "Pagado en octubre."},
+    {"item": "Reparaciones del lago y el canal (resto)", "value": 34000, "month": "2027-10", "source": "plan", "note": "Las mejoras fijas se quedan en el terreno rentado."},
+    {"item": "Cercado", "value": 25000, "month": "2027-10", "source": "plan", "note": ""},
+    {"item": "Casa (reparaciones mínimas)", "value": 40000, "month": "2027-11", "source": "plan", "note": "Reducido de $125,000 al mínimo en dic 2026."},
+    {"item": "Empacadora de huevo", "value": 45000, "month": "2027-01", "source": "investor", "note": ""},
+    {"item": "Plataforma de membresías", "value": 45000, "month": "2027-01", "source": "investor", "note": ""},
+    {"item": "Constitución y cuenta bancaria", "value": 30000, "month": "2026-12", "source": "investor", "note": "S.A.P.I. de C.V."}
+  ],
+  "assets": [
+    {"item": "Aportación en especie de los fundadores: terreno trabajado, infraestructura, equipo y desarrollo 2021–2026", "cost": 1450000, "value_year5": null, "kind": "existing", "source": "investor", "note": "Respaldada por más de $1.8M de gasto registrado, valuada con un descuento de alrededor de 20%, sujeta a avalúo de un tercero."},
+    {"item": "3 Egg Mobiles con cerco eléctrico, nidos y comederos", "cost": 323000, "value_year5": 161500, "kind": "movable", "source": "investor"},
+    {"item": "Vehículo de reparto (aportación en especie)", "cost": 200000, "value_year5": 90000, "kind": "movable", "source": "investor", "note": "Si nadie lo aporta, se compra con la ronda o a crédito."},
+    {"item": "9 corrales móviles de pollo y criadora", "cost": 128000, "value_year5": 38400, "kind": "movable", "source": "investor"},
+    {"item": "Equipo Premier1 (malla, energizador) y flete", "cost": 69603, "value_year5": 24361, "kind": "movable", "source": "investor"},
+    {"item": "Empacadora de huevo", "cost": 45000, "value_year5": 24750, "kind": "movable", "source": "investor"},
+    {"item": "Riego por goteo, malla sombra y tutoreo", "cost": 33976, "value_year5": 10193, "kind": "movable", "source": "investor"},
+    {"item": "Corral de borregos y rollo de malla", "cost": 18087, "value_year5": 6330, "kind": "movable", "source": "investor"},
+    {"item": "Estructura del invernadero", "cost": 15000, "value_year5": 6000, "kind": "movable", "source": "investor"},
+    {"item": "Animales: pollitas iniciales, borregos y lechones", "cost": 168410, "value_year5": 130000, "kind": "animals", "source": "investor", "note": "Se reponen con el flujo de efectivo."},
+    {"item": "Mejoras fijas en terreno rentado: casa, lago y canal, cercado, potrero, camas", "cost": 144530, "value_year5": 0, "kind": "fixed", "source": "investor"},
+    {"item": "Plataforma de membresías y constitución", "cost": 75000, "value_year5": 13500, "kind": "intangible", "source": "investor"}
+  ],
+  "funding": {
+    "name": "Ronda 1",
+    "instrument": "Acciones ordinarias con derecho a voto de una S.A.P.I. de C.V. (en formación), sin preferencias",
+    "round_min": 1300000,
+    "round_max": 1450000,
+    "price_per_share": 10,
+    "founders_contribution": 1650000,
+    "founders_in_kind": 1450000,
+    "post_money_min": 2950000,
+    "post_money_max": 3100000,
+    "source": "investor",
+    "cash_in": [
+      {"item": "Ronda 1 (mínimo)", "value": 1300000, "month": "2027-01", "source": "investor", "note": "En efectivo o en especie; el momento se define al constituir la sociedad. El libro registra $1,300,000 comprometidos en total (efectivo de los fundadores y Ronda 1), de los cuales $248,000 ya se habían pagado al 10 dic 2026, y una meta de Ronda 1 de alrededor de $1,100,000."}
+    ]
+  },
+  "reported": {
+    "source": "Agren_Control_Maestro_2026-12-10.xlsx, hojas 'Proyección 5 Años' y 'Resultados por Unidad'. Año 1 = nov 2026 a oct 2027.",
+    "years": {
+      "revenue": [1576222, 2341615, 2412611, 2446945, 2443377],
+      "variable_costs": [826188, 1103773, 1119392, 1125439, 1124811],
+      "fixed_costs": [749398, 788638, 788638, 788638, 788638],
+      "ebitda": [636, 449204, 504581, 532868, 529928],
+      "investment": [768742, 189640, 149640, 99640, 50000],
+      "free_cash_flow": [-659616, 333880, 467171, 545458, 592158],
+      "cash_end": [393184, 727065, 1194236, 1739694, 2331852]
+    },
+    "lines": [
+      {"label": "Huevo de pastoreo", "ids": ["eggs"], "year": 3, "revenue": 1695261, "contribution": 838706},
+      {"label": "Pollo de engorda en pastoreo", "ids": ["broilers"], "year": 3, "revenue": 658350, "contribution": 412313},
+      {"label": "Cerdos y borregos", "ids": ["pigs", "sheep"], "year": 3, "revenue": 59000, "contribution": 42200}
+    ],
+    "notes": [
+      "El flujo de efectivo del libro omite algo de inversión: los 9 corrales de pollo y la criadora ($128,000, mar 2027) y la compra de borregos. Los conceptos pagados antes del corte del 1 dic 2026 están en su efectivo inicial. El modelo cuenta toda la inversión, por lo que su inversión y su efectivo son menores o mayores que estas cifras por ese monto.",
+      "En los primeros 24 meses el flujo de efectivo del libro sigue el presupuesto (Presupuesto), no el EBITDA, por lo que el flujo libre difiere ligeramente de EBITDA + provisión de reposición - inversión.",
+      "El efectivo final incluye el capital que el libro levanta para mantener $50,000 en el banco; el modelo usa la ronda en su lugar."
+    ]
+  },
+  "scenarios": {
+    "base": {"label": "Base", "description": "Resumen para inversionistas de la Ronda 1, 10 dic 2026."},
+    "feed_plus_20": {"label": "Alimento +$20/costal", "description": "Alimento para ponedoras a $540 el costal en lugar de $520.", "set": {"shared.feed_price_per_kg": 13.5}, "reported_effect": -18170},
+    "membership_80": {"label": "80% membresía", "description": "80% del huevo vendido al precio de membresía en lugar de 70%.", "set": {"eggs.membership_share": 0.8}, "reported_effect": 68734},
+    "spent_hen_120": {"label": "Gallina de desecho $120", "description": "Gallinas de desecho vendidas en canal por $20 más.", "set": {"eggs.spent_hen_price": 120}, "reported_effect": 20000},
+    "lay_77": {"label": "Postura 77%", "description": "Tasa de postura madura de 77% en lugar de 72%.", "set": {"eggs.mature_lay": 0.77}, "reported_effect": 107398}
+  }
+}

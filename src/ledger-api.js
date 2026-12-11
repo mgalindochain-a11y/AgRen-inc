@@ -6,13 +6,13 @@ async function request(operation, name, payload) {
       body: JSON.stringify(payload), cache: 'no-store',
     })
   } catch {
-    throw new Error('The farm database is unavailable. Start the local workspace and try again.')
+    throw new Error('La base de datos de la granja no está disponible. Inicia el espacio de trabajo local e inténtalo de nuevo.')
   }
   if (!response.headers.get('content-type')?.includes('application/json')) {
-    throw new Error('This workspace needs its local ledger service. Run npm start from the AgRen repository.')
+    throw new Error('Este espacio de trabajo necesita su servicio local de bitácora. Ejecuta npm start desde el repositorio de AgRen.')
   }
   const result = await response.json()
-  if (!response.ok) throw new Error(result.error || 'The ledger could not complete that request.')
+  if (!response.ok) throw new Error(result.error || 'La bitácora no pudo completar esa solicitud.')
   return result.data
 }
 export const readLedger = (name, payload = {}) => request('read', name, payload)

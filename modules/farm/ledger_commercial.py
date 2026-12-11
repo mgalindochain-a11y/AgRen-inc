@@ -21,34 +21,34 @@ def _date(value, *, past_only=False):
     try:
         parsed = date.fromisoformat(value)
     except (ValueError, TypeError):
-        raise ValueError("Choose a valid date.") from None
+        raise ValueError("Elige una fecha válida.") from None
     if parsed.isoformat() != value or (past_only and parsed > date.today()):
-        raise ValueError("Choose a valid ledger date.")
+        raise ValueError("Elige una fecha válida de la bitácora.")
     return value
 
 
 def _number(value, label, *, whole=False, positive=False):
     if (type(value) not in (int, float) or not math.isfinite(value) or value < 0
             or value > 1_000_000_000 or (whole and value != int(value)) or (positive and value == 0)):
-        raise ValueError(f"Enter a valid {label}.")
+        raise ValueError(f"Ingresa un valor válido para {label}.")
     return int(value) if whole else value
 
 
 def _flag(value, label):
     if type(value) is not bool:
-        raise ValueError(f"Choose a valid {label}.")
+        raise ValueError(f"Elige un valor válido para {label}.")
     return int(value)
 
 
 def _text(value, label, *, required=False):
     if not isinstance(value, str) or len(value) > 1000 or (required and not value.strip()):
-        raise ValueError(f"Enter a valid {label}.")
+        raise ValueError(f"Ingresa un valor válido para {label}.")
     return value.strip()
 
 
 def _choice(value, choices, label):
     if not isinstance(value, str) or value not in choices:
-        raise ValueError(f"Choose a valid {label}.")
+        raise ValueError(f"Elige un valor válido para {label}.")
     return value
 
 
@@ -83,7 +83,7 @@ def delivery_preview(payload):
 
 def deliveries(payload):
     day = _date(payload.get("date"), past_only=True)
-    paid = _flag(payload.get("paid"), "payment status")
+    paid = _flag(payload.get("paid"), "estado de pago")
     with db.connect() as conn:
         conn.execute("BEGIN IMMEDIATE")
         pending = _pending(conn, day)
@@ -99,47 +99,47 @@ def deliveries(payload):
 
 
 def save_customer(payload):
-    name = _text(payload.get("name"), "customer name", required=True)
-    zone = _text(payload.get("zone", ""), "delivery zone")
-    dozens = _number(payload.get("dozens_per_week", 0), "weekly quantity")
+    name = _text(payload.get("name"), "nombre del cliente", required=True)
+    zone = _text(payload.get("zone", ""), "zona de entrega")
+    dozens = _number(payload.get("dozens_per_week", 0), "cantidad semanal")
     if not math.isclose(dozens * 12, round(dozens * 12), abs_tol=1e-8, rel_tol=0):
-        raise ValueError("The weekly quantity must be a whole number of eggs.")
-    price = _number(payload.get("price_per_egg"), "price per egg")
-    active = _flag(payload.get("active", True), "customer status")
+        raise ValueError("La cantidad semanal debe ser un número entero de huevos.")
+    price = _number(payload.get("price_per_egg"), "precio por huevo")
+    active = _flag(payload.get("active", True), "estado del cliente")
     if payload.get("id") is None:
-        kind = _choice(payload.get("kind"), ["suscripcion", "mayoreo"], "customer type")
+        kind = _choice(payload.get("kind"), ["suscripcion", "mayoreo"], "tipo de cliente")
         start = _date(payload.get("started_on"))
         customer_id = db.execute("""
             INSERT INTO customers (name, kind, zone, dozens_per_week, price_per_egg, started_on, active)
             VALUES (?, ?, ?, ?, ?, ?, ?)
         """, (name, kind, zone or None, dozens, price, start, active))
     else:
-        customer_id = _number(payload["id"], "customer", whole=True, positive=True)
+        customer_id = _number(payload["id"], "cliente", whole=True, positive=True)
         with db.connect() as conn:
             updated = conn.execute("""
                 UPDATE customers SET name=?, zone=?, dozens_per_week=?, price_per_egg=?, active=?
                 WHERE id=?
             """, (name, zone or None, dozens, price, active, customer_id))
             if not updated.rowcount:
-                raise ValueError("The customer no longer exists.")
+                raise ValueError("El cliente ya no existe.")
     return {"id": customer_id}
 
 
 def record_sale(payload):
     day = _date(payload.get("date"), past_only=True)
-    channel = _choice(payload.get("channel"), ["mayoreo", "suscripcion", "preventa"], "sales channel")
-    eggs = _number(payload.get("eggs"), "egg count", whole=True, positive=True)
-    price = _number(payload.get("price_per_egg", 0), "price per egg")
+    channel = _choice(payload.get("channel"), ["mayoreo", "suscripcion", "preventa"], "canal de venta")
+    eggs = _number(payload.get("eggs"), "conteo de huevos", whole=True, positive=True)
+    price = _number(payload.get("price_per_egg", 0), "precio por huevo")
     customer_id = payload.get("customer_id")
-    paid = _flag(payload.get("paid", False), "payment status")
-    notes = _text(payload.get("notes", ""), "sale note")
+    paid = _flag(payload.get("paid", False), "estado de pago")
+    notes = _text(payload.get("notes", ""), "nota de la venta")
     settings = get_settings()
     with db.connect() as conn:
         if customer_id is not None:
-            customer_id = _number(customer_id, "customer", whole=True, positive=True)
+            customer_id = _number(customer_id, "cliente", whole=True, positive=True)
             customer = conn.execute("SELECT price_per_egg FROM customers WHERE id=?", (customer_id,)).fetchone()
             if customer is None:
-                raise ValueError("The customer no longer exists.")
+                raise ValueError("El cliente ya no existe.")
             default_price = customer[0]
         else:
             default_price = settings["price_wholesale" if channel == "mayoreo" else "price_sub"]
@@ -185,14 +185,14 @@ def sales_data(payload):
 
 def cash_movement(payload):
     day = _date(payload.get("date"))
-    kind = _choice(payload.get("kind"), CATEGORIES, "movement type")
-    category = _choice(payload.get("category"), CATEGORIES[kind], "cash category")
-    amount = _number(payload.get("amount"), "amount", positive=True)
-    direction = _choice(payload.get("direction"), ["in", "out"], "direction")
-    description = _text(payload.get("description", ""), "description")
+    kind = _choice(payload.get("kind"), CATEGORIES, "tipo de movimiento")
+    category = _choice(payload.get("category"), CATEGORIES[kind], "categoría de caja")
+    amount = _number(payload.get("amount"), "monto", positive=True)
+    direction = _choice(payload.get("direction"), ["in", "out"], "dirección")
+    description = _text(payload.get("description", ""), "descripción")
     signed = round(amount, 2) * (1 if direction == "in" else -1)
     if not signed:
-        raise ValueError("Enter at least one centavo.")
+        raise ValueError("Ingresa al menos un centavo.")
     move_id = db.execute("""
         INSERT INTO cash_movements (move_date, kind, category, description, amount) VALUES (?, ?, ?, ?, ?)
     """, (day, kind, category, description or None, signed))

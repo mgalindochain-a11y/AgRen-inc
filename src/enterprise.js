@@ -2,67 +2,75 @@ import { escape, openForm, options } from './record-form.js'
 
 const topics = [
   {
-    id: 'founders', title: 'Founders & contributions',
-    decision: 'Record what each founder brings and agree how to treat each contribution.',
-    nextAction: 'List the founders and reconcile the first contributions against receipts or work records.',
-    fields: [['founders', 'Founders and roles'], ['ownership', 'Proposed ownership and approval process']],
+    id: 'founders', title: 'Fundadores y aportaciones',
+    decision: 'Registrar lo que aporta cada fundador y acordar cómo tratar cada aportación.',
+    nextAction: 'Enumerar a los fundadores y conciliar las primeras aportaciones con recibos o registros de trabajo.',
+    fields: [['founders', 'Fundadores y funciones'], ['ownership', 'Propuesta de participación y proceso de aprobación']],
   },
   {
-    id: 'land', title: 'Land & operating rights',
-    decision: 'Document how the operating team can use each coop, field and water source.',
-    nextAction: 'Request the landowner’s permission and identify the assets covered.',
-    fields: [['property', 'Parcel, asset and owner'], ['scope', 'Permitted use and duration'], ['permission', 'Permission, conditions and handover']],
+    id: 'land', title: 'Terreno y derechos de operación',
+    decision: 'Documentar cómo puede usar el equipo operativo cada gallinero, parcela y fuente de agua.',
+    nextAction: 'Solicitar el permiso del dueño del terreno e identificar los activos incluidos.',
+    fields: [['property', 'Predio, activo y propietario'], ['scope', 'Uso permitido y duración'], ['permission', 'Permiso, condiciones y entrega']],
   },
   {
-    id: 'governance', title: 'Governance & signing',
-    decision: 'Assign responsibility for orders, payments and commitments.',
-    nextAction: 'Draft spending limits and confirm who can sign on behalf of each party.',
-    fields: [['signer', 'Signatories and scope'], ['spending', 'Spending limits and approvals'], ['decisions', 'Voting and dispute process']],
+    id: 'governance', title: 'Gobierno y firmas',
+    decision: 'Asignar la responsabilidad de pedidos, pagos y compromisos.',
+    nextAction: 'Redactar límites de gasto y confirmar quién puede firmar en nombre de cada parte.',
+    fields: [['signer', 'Firmantes y alcance'], ['spending', 'Límites de gasto y aprobaciones'], ['decisions', 'Proceso de votación y de resolución de disputas']],
   },
   {
-    id: 'formation', title: 'Legal formation',
-    decision: 'Choose a jurisdiction and legal form with the founders and their adviser.',
-    nextAction: 'Confirm the operating jurisdiction, then compare suitable entity types with counsel.',
-    fields: [['jurisdiction', 'Country and state of proposed formation'], ['legalForm', 'Proposed legal form'], ['adviser', 'Legal adviser and formation steps']],
+    id: 'formation', title: 'Constitución legal',
+    decision: 'Elegir una jurisdicción y una figura legal junto con los fundadores y su asesor.',
+    nextAction: 'Confirmar la jurisdicción de operación y luego comparar los tipos de entidad adecuados con un abogado.',
+    fields: [['jurisdiction', 'País y estado de la constitución propuesta'], ['legalForm', 'Figura legal propuesta'], ['adviser', 'Asesor legal y pasos de constitución']],
   },
   {
-    id: 'fiscal', title: 'Tax & invoicing',
-    decision: 'Identify who can invoice and collect proceeds while formation is pending.',
-    nextAction: 'Review the pilot invoicing and collection arrangement with a local tax adviser.',
-    fields: [['jurisdiction', 'Country, state and applicable tax jurisdiction'], ['taxAdviser', 'Accountant confirming tax regime and obligations'], ['regime', 'Proposed tax regime and registration steps (Mexico example: RFC)'], ['issuer', 'Before formation: invoice issuer and collection account holder'], ['after', 'After formation: invoice issuer, account holder and transition (Mexico example: CFDI)'], ['reconcile', 'Records and reconciliation responsibility']],
+    id: 'fiscal', title: 'Impuestos y facturación',
+    decision: 'Identificar quién puede facturar y cobrar mientras la constitución está pendiente.',
+    nextAction: 'Revisar con un asesor fiscal local el esquema de facturación y cobranza del piloto.',
+    fields: [['jurisdiction', 'País, estado y jurisdicción fiscal aplicable'], ['taxAdviser', 'Contador que confirma el régimen fiscal y las obligaciones'], ['regime', 'Régimen fiscal propuesto y pasos de registro (ejemplo en México: RFC)'], ['issuer', 'Antes de la constitución: quién emite las facturas y titular de la cuenta de cobro'], ['after', 'Después de la constitución: quién emite las facturas, titular de la cuenta y transición (ejemplo en México: CFDI)'], ['reconcile', 'Responsable de los registros y la conciliación']],
   },
   {
-    id: 'capital', title: 'Working capital',
-    decision: 'Estimate the cash needed to cover farm costs through the first customer collections.',
-    nextAction: 'Compare feed, harvest and delivery costs with available cash and payment terms.',
-    fields: [['need', 'Funding need, timing and use'], ['source', 'Proposed funding source and terms'],
-      ['loan', 'Proposed Tramo A loan: principal, interest and repayment'], ['royalty', 'Proposed Tramo A royalty: contribution margin basis and payment dates'],
-      ['presale', 'Proposed Tramo B presale: product owed, pricing and delivery schedule'], ['received', 'Cash actually received: date, amount and receipt reference'],
-      ['equity', 'Equity proposals and founder approvals'], ['collection', 'Expected collections and cash reserve']],
+    id: 'capital', title: 'Capital de trabajo',
+    decision: 'Estimar la caja necesaria para cubrir los costos de la granja hasta los primeros cobros a clientes.',
+    nextAction: 'Comparar los costos de alimento, cosecha y entrega con la caja disponible y los plazos de pago.',
+    fields: [['need', 'Necesidad de fondeo, momento y uso'], ['source', 'Fuente de fondeo propuesta y términos'],
+      ['loan', 'Préstamo propuesto del Tramo A: capital, interés y pago'], ['royalty', 'Regalía propuesta del Tramo A: base del margen de contribución y fechas de pago'],
+      ['presale', 'Preventa propuesta del Tramo B: producto adeudado, precios y calendario de entrega'], ['received', 'Efectivo realmente recibido: fecha, monto y referencia del recibo'],
+      ['equity', 'Propuestas de capital y aprobaciones de los fundadores'], ['collection', 'Cobros esperados y reserva de caja']],
   },
   {
-    id: 'pilot', title: 'Commercial pilot terms',
-    decision: 'Draft an egg delivery or crop sale pilot agreement for the buyer and farm operator.',
-    nextAction: 'Select the first buyer and complete the proposed pilot terms before accepting an order.',
+    id: 'pilot', title: 'Términos del piloto comercial',
+    decision: 'Redactar un acuerdo piloto de entrega de huevo o venta de cultivos para el comprador y el operador de la granja.',
+    nextAction: 'Elegir al primer comprador y completar los términos propuestos del piloto antes de aceptar un pedido.',
     fields: [
-      ['order', 'Buyer, product, quantity and delivery schedule'], ['operator', 'Farm operator and obligations'],
-      ['issuer', 'Invoice issuer and payment recipient'], ['costs', 'Direct costs and fees'],
-      ['repayment', 'Contribution repayment terms'], ['split', 'Proposed residual proceeds split'],
-      ['cadence', 'Reconciliation cadence and records'], ['exit', 'Exit, handover and final settlement'],
+      ['order', 'Comprador, producto, cantidad y calendario de entrega'], ['operator', 'Operador de la granja y obligaciones'],
+      ['issuer', 'Quién emite las facturas y quién recibe el pago'], ['costs', 'Costos directos y comisiones'],
+      ['repayment', 'Términos de devolución de las aportaciones'], ['split', 'Propuesta de reparto del remanente'],
+      ['cadence', 'Frecuencia de conciliación y registros'], ['exit', 'Salida, entrega y liquidación final'],
     ],
   },
 ]
 const statuses = ['Proposed', 'Ready for review', 'Reviewed']
+// Status, structure, treatment and contribution-type values are stored in saved workspaces;
+// these tables translate only what the person reads.
+const statusLabels = { Proposed: 'Propuesto', 'Ready for review': 'Listo para revisión', Reviewed: 'Revisado' }
+const kindLabels = { Cash: 'Efectivo', Asset: 'Activo', Labour: 'Trabajo' }
+const treatmentLabels = { 'Pending agreement': 'Pendiente de acuerdo', 'Expense reimbursement': 'Reembolso de gastos', 'Founder loan': 'Préstamo del fundador', 'Equity proposal': 'Propuesta de capital' }
+const structureLabels = { 'Founder-led pilot': 'Piloto liderado por un fundador', 'Collaboration agreement per pilot': 'Convenio de colaboración por piloto', 'Incorporated operator': 'Operador constituido' }
+const label = (table, value) => table[value] ?? value
+export const structureLabel = value => label(structureLabels, value)
 const structures = {
-  'Founder-led pilot': 'Identify the founder who will sign, invoice and collect. Record the spending limit and which commitments require the other founders’ approval.',
-  'Collaboration agreement per pilot': 'Name the operator, invoice issuer and signatory for each pilot. Agree who approves costs, reconciles proceeds and signs the exit terms.',
-  'Incorporated operator': 'Identify the proposed entity, authorized signatories, invoice issuer and bank account. Confirm formation, signing authority and approval thresholds before moving contracts.',
+  'Founder-led pilot': 'Identifica al fundador que firmará, facturará y cobrará. Registra el límite de gasto y qué compromisos requieren la aprobación de los demás fundadores.',
+  'Collaboration agreement per pilot': 'Nombra al operador, a quien emite las facturas y al firmante de cada piloto. Acuerden quién aprueba los costos, concilia los ingresos y firma los términos de salida.',
+  'Incorporated operator': 'Identifica la entidad propuesta, los firmantes autorizados, quién emite las facturas y la cuenta bancaria. Confirma la constitución, la autoridad para firmar y los umbrales de aprobación antes de trasladar contratos.',
 }
 const treatments = ['Pending agreement', 'Expense reimbursement', 'Founder loan', 'Equity proposal']
 const kinds = ['Cash', 'Asset', 'Labour']
 let activeTab = 'decisions'
-const numberFormat = new Intl.NumberFormat('en', { maximumFractionDigits: 2 })
-const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' })
+const numberFormat = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 2 })
+const dateFormat = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeZone: 'UTC' })
 
 export function seedEnterprise() {
   return {
@@ -78,28 +86,28 @@ function decisionTable(plan) {
     const topic = topics.find(item => item.id === record.id)
     if (!topic) return ''
     return `<tr>
-      <td data-label="Workstream" class="op-cell-title">${topic.title}<small>${escape(record.decision)}</small></td>
-      <td data-label="Responsible">${escape(record.owner) || 'Unassigned'}</td>
-      <td data-label="Review"><span class="op-stage ${record.status === 'Reviewed' ? 'op-stage-good' : ''}">${escape(record.status)}</span></td>
-      <td class="op-action-cell"><button type="button" class="op-edit" data-workstream="${topic.id}" aria-label="Edit ${topic.title}">Edit</button></td>
+      <td data-label="Frente de trabajo" class="op-cell-title">${topic.title}<small>${escape(record.decision)}</small></td>
+      <td data-label="Responsable">${escape(record.owner) || 'Sin asignar'}</td>
+      <td data-label="Revisión"><span class="op-stage ${record.status === 'Reviewed' ? 'op-stage-good' : ''}">${escape(label(statusLabels, record.status))}</span></td>
+      <td class="op-action-cell"><button type="button" class="op-edit" data-workstream="${topic.id}" aria-label="Editar ${topic.title}">Editar</button></td>
     </tr>`
   })
   return `<div class="op-table-wrap"><table class="op-table ent-decisions"><thead><tr>
-    <th>Workstream</th><th>Responsible</th><th>Review</th><th><span class="op-sr">Actions</span></th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`
+    <th>Frente de trabajo</th><th>Responsable</th><th>Revisión</th><th><span class="op-sr">Acciones</span></th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`
 }
 
 function contributionTable(records) {
-  if (!records.length) return `<div class="ent-empty"><h3>No contributions recorded</h3>
-    <p>Log cash, assets or labour supplied by a founder with its value and proposed treatment.</p></div>`
+  if (!records.length) return `<div class="ent-empty"><h3>No hay aportaciones registradas</h3>
+    <p>Registra el efectivo, los activos o el trabajo que aporta un fundador, con su valor y el tratamiento propuesto.</p></div>`
   return `<div class="op-table-wrap"><table class="op-table"><thead><tr>
-    <th>Contributor</th><th>Date</th><th>Type</th><th class="op-numeric">Value (MXN)</th><th>Proposed treatment</th><th><span class="op-sr">Actions</span></th></tr></thead>
+    <th>Aportante</th><th>Fecha</th><th>Tipo</th><th class="op-numeric">Valor (MXN)</th><th>Tratamiento propuesto</th><th><span class="op-sr">Acciones</span></th></tr></thead>
     <tbody>${[...records].sort((a, b) => b.date.localeCompare(a.date)).map(record => `<tr>
-      <td data-label="Contributor" class="op-cell-title">${escape(record.contributor)}<small>${escape(record.purpose)}</small></td>
-      <td data-label="Date">${dateFormat.format(new Date(record.date + 'T12:00:00Z'))}</td>
-      <td data-label="Type">${escape(record.kind)}</td>
-      <td data-label="Value (MXN)" class="op-numeric">${numberFormat.format(record.amount)}</td>
-      <td data-label="Proposed treatment">${escape(record.treatment)}</td>
-      <td class="op-action-cell"><button type="button" class="op-edit" data-contribution="${escape(record.id)}" aria-label="Edit contribution by ${escape(record.contributor)}">Edit</button></td>
+      <td data-label="Aportante" class="op-cell-title">${escape(record.contributor)}<small>${escape(record.purpose)}</small></td>
+      <td data-label="Fecha">${dateFormat.format(new Date(record.date + 'T12:00:00Z'))}</td>
+      <td data-label="Tipo">${escape(label(kindLabels, record.kind))}</td>
+      <td data-label="Valor (MXN)" class="op-numeric">${numberFormat.format(record.amount)}</td>
+      <td data-label="Tratamiento propuesto">${escape(label(treatmentLabels, record.treatment))}</td>
+      <td class="op-action-cell"><button type="button" class="op-edit" data-contribution="${escape(record.id)}" aria-label="Editar la aportación de ${escape(record.contributor)}">Editar</button></td>
     </tr>`).join('')}</tbody></table></div>`
 }
 
@@ -109,18 +117,18 @@ export function renderEnterprise(root, ctx) {
   const reviewed = plan.workstreams.filter(item => item.status === 'Reviewed').length
   const ready = plan.workstreams.filter(item => item.status === 'Ready for review').length
   root.innerHTML = `<section class="op-page ent-page">
-    <header class="op-page-head"><div><span class="eyebrow">Pre-incorporation</span>
-    <h1 class="page-heading">Enterprise plan</h1></div><button type="button" class="primary-btn" data-new-contribution><span aria-hidden="true">＋</span> Add contribution</button></header>
-    <dl class="op-summaries"><div><dt>Decisions reviewed</dt><dd>${reviewed} <small>of ${plan.workstreams.length}</small></dd></div>
-     <div><dt>Ready for review</dt><dd>${ready}</dd></div><div><dt>Founder contributions</dt><dd>${plan.contributions.length}</dd></div></dl>
-    <section class="panel op-ledger" aria-label="Enterprise records">
-      <div class="op-ledger-head"><h2 class="section-title">${isRegister ? 'Decision register' : 'Contribution ledger'}</h2>
-        <div class="op-tabs" role="group" aria-label="Enterprise record type">
-        <button type="button" data-tab="decisions" aria-pressed="${isRegister}">Decisions</button>
-        <button type="button" data-tab="contributions" aria-pressed="${!isRegister}">Contributions</button></div></div>
+    <header class="op-page-head"><div><span class="eyebrow">Preconstitución</span>
+    <h1 class="page-heading">Plan empresarial</h1></div><button type="button" class="primary-btn" data-new-contribution><span aria-hidden="true">＋</span> Agregar aportación</button></header>
+    <dl class="op-summaries"><div><dt>Decisiones revisadas</dt><dd>${reviewed} <small>de ${plan.workstreams.length}</small></dd></div>
+     <div><dt>Listas para revisión</dt><dd>${ready}</dd></div><div><dt>Aportaciones de fundadores</dt><dd>${plan.contributions.length}</dd></div></dl>
+    <section class="panel op-ledger" aria-label="Registros de la empresa">
+      <div class="op-ledger-head"><h2 class="section-title">${isRegister ? 'Registro de decisiones' : 'Bitácora de aportaciones'}</h2>
+        <div class="op-tabs" role="group" aria-label="Tipo de registro de la empresa">
+        <button type="button" data-tab="decisions" aria-pressed="${isRegister}">Decisiones</button>
+        <button type="button" data-tab="contributions" aria-pressed="${!isRegister}">Aportaciones</button></div></div>
       ${isRegister ? decisionTable(plan) : contributionTable(plan.contributions)}
     </section>
-    <p class="ent-footnote">${isRegister ? 'Review status records the team’s assessment. Keep filing receipts and signed agreements with the relevant workstream.' : 'Each entry records a founder’s proposed treatment. Ownership allocations require a separate founder agreement.'}</p>
+    <p class="ent-footnote">${isRegister ? 'El estado de revisión refleja la evaluación del equipo. Sigue archivando recibos y convenios firmados en el frente de trabajo correspondiente.' : 'Cada registro muestra el tratamiento propuesto para la aportación de un fundador. La asignación de participación requiere un convenio aparte entre los fundadores.'}</p>
   </section>`
   root.querySelector('[data-new-contribution]').onclick = () => openContribution(ctx)
   for (const button of root.querySelectorAll('[data-tab]')) {
@@ -149,25 +157,25 @@ function description(label, name, value) {
 function jurisdictionReference(id) {
   if (!['formation', 'fiscal'].includes(id)) return ''
   const link = id === 'formation'
-    ? '<a href="https://mua.economia.gob.mx/mua-web/muaHome" target="_blank" rel="noopener noreferrer">Secretaría de Economía · Company name authorization</a>'
-    : '<a href="https://www.sat.gob.mx/portal/public/tramites/inscripcion-y-avisos-rfc-pm" target="_blank" rel="noopener noreferrer">SAT · Entity RFC registration and notices</a>'
-  return `<aside class="ent-reference op-full"><strong>Mexico reference</strong><p>Confirm the farm’s jurisdiction with a local adviser before using these resources.</p>${link}</aside>`
+    ? '<a href="https://mua.economia.gob.mx/mua-web/muaHome" target="_blank" rel="noopener noreferrer">Secretaría de Economía · Autorización de denominación o razón social</a>'
+    : '<a href="https://www.sat.gob.mx/portal/public/tramites/inscripcion-y-avisos-rfc-pm" target="_blank" rel="noopener noreferrer">SAT · Inscripción y avisos al RFC de personas morales</a>'
+  return `<aside class="ent-reference op-full"><strong>Referencia para México</strong><p>Confirma la jurisdicción de la granja con un asesor local antes de usar estos recursos.</p>${link}</aside>`
 }
 
 function openDecision(ctx, id) {
   const topic = topics.find(item => item.id === id)
   const record = ctx.state.enterprise.workstreams.find(item => item.id === id)
-  const fields = `${description('Decision to review', 'decision', record.decision)}
-    ${id === 'formation' ? `<label class="op-full">Proposed operating structure<select name="structure">${options([['', 'Select for review'], ...Object.keys(structures).map(name => [name, name])], record.details.structure ?? '')}</select></label>
-      <details class="ent-reference op-full"><summary>Compare signing, invoicing and approvals</summary>
-      ${Object.entries(structures).map(([name, note]) => `<p><strong>${name}</strong><br>${note}</p>`).join('')}</details>` : ''}
+  const fields = `${description('Decisión por revisar', 'decision', record.decision)}
+    ${id === 'formation' ? `<label class="op-full">Estructura operativa propuesta<select name="structure">${options([['', 'Seleccionar para revisión'], ...Object.keys(structures).map(name => [name, label(structureLabels, name)])], record.details.structure ?? '')}</select></label>
+      <details class="ent-reference op-full"><summary>Comparar firmas, facturación y aprobaciones</summary>
+      ${Object.entries(structures).map(([name, note]) => `<p><strong>${label(structureLabels, name)}</strong><br>${note}</p>`).join('')}</details>` : ''}
     ${topic.fields.map(([key, label]) => field(label, 'detail-' + key, record.details[key])).join('')}
-    ${field('Responsible person', 'owner', record.owner)}
-    ${description('Next action', 'nextAction', record.nextAction)}
-    ${field('Evidence reference', 'evidence', record.evidence)}
-    <label class="op-full">Review status<select name="status">${options(statuses.map(value => [value, value]), record.status)}</select></label>
+    ${field('Persona responsable', 'owner', record.owner)}
+    ${description('Siguiente acción', 'nextAction', record.nextAction)}
+    ${field('Referencia de evidencia', 'evidence', record.evidence)}
+    <label class="op-full">Estado de revisión<select name="status">${options(statuses.map(value => [value, label(statusLabels, value)]), record.status)}</select></label>
     ${jurisdictionReference(id)}`
-  openForm(topic.title, fields, 'Save decision', data => {
+  openForm(topic.title, fields, 'Guardar decisión', data => {
     const { enterprise } = ctx.state
     const updated = {
       ...record, decision: data.get('decision'), owner: data.get('owner'), nextAction: data.get('nextAction'),
@@ -177,28 +185,28 @@ function openDecision(ctx, id) {
     }
     const workstreams = enterprise.workstreams.map(item => item.id === id ? updated : item)
     if (ctx.save({ enterprise: { ...enterprise, workstreams } }) === false) return false
-    ctx.notify?.('Decision saved')
+    ctx.notify?.('Decisión guardada')
     return true
   })
 }
 
 function openContribution(ctx, record) {
-  const fields = `${field('Contributor', 'contributor', record?.contributor, true)}
-    <label>Type<select name="kind">${options(kinds.map(value => [value, value]), record?.kind ?? 'Cash')}</select></label>
-    <label>Date supplied<input type="date" required name="date" max="${escape(ctx.today)}" value="${escape(record?.date ?? ctx.today)}"></label>
-    <label>Recorded value (MXN)<input type="number" required min="0" max="999999999999" step=".01" name="amount" value="${escape(record?.amount)}"></label>
-    <label>Proposed treatment<select name="treatment">${options(treatments.map(value => [value, value]), record?.treatment ?? treatments[0])}</select></label>
-    ${field('Purpose or work supplied', 'purpose', record?.purpose, true)}
-    ${field('Evidence reference', 'evidence', record?.evidence)}
-    <p class="ent-form-note op-full">For assets or labour, record the agreed estimate and reference the valuation or work log.</p>`
-  openForm(record ? 'Edit contribution' : 'Add contribution', fields, 'Save contribution', data => {
+  const fields = `${field('Aportante', 'contributor', record?.contributor, true)}
+    <label>Tipo<select name="kind">${options(kinds.map(value => [value, label(kindLabels, value)]), record?.kind ?? 'Cash')}</select></label>
+    <label>Fecha de la aportación<input type="date" required name="date" max="${escape(ctx.today)}" value="${escape(record?.date ?? ctx.today)}"></label>
+    <label>Valor registrado (MXN)<input type="number" required min="0" max="999999999999" step=".01" name="amount" value="${escape(record?.amount)}"></label>
+    <label>Tratamiento propuesto<select name="treatment">${options(treatments.map(value => [value, label(treatmentLabels, value)]), record?.treatment ?? treatments[0])}</select></label>
+    ${field('Propósito o trabajo aportado', 'purpose', record?.purpose, true)}
+    ${field('Referencia de evidencia', 'evidence', record?.evidence)}
+    <p class="ent-form-note op-full">Para activos o trabajo, registra el estimado acordado y cita la valuación o el registro de trabajo.</p>`
+  openForm(record ? 'Editar aportación' : 'Agregar aportación', fields, 'Guardar aportación', data => {
     const { enterprise } = ctx.state
     const updated = { ...Object.fromEntries(data), id: record?.id ?? crypto.randomUUID(), amount: Number(data.get('amount')) }
-    if (record && !enterprise.contributions.some(item => item.id === record.id)) throw new Error('Contribution unavailable')
+    if (record && !enterprise.contributions.some(item => item.id === record.id)) throw new Error('Aportación no disponible')
     const contributions = record ? enterprise.contributions.map(item => item.id === record.id ? updated : item) : [updated, ...enterprise.contributions]
     activeTab = 'contributions'
     if (ctx.save({ enterprise: { ...enterprise, contributions } }) === false) return false
-    ctx.notify?.('Contribution saved')
+    ctx.notify?.('Aportación guardada')
     return true
   })
 }

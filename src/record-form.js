@@ -15,9 +15,9 @@ export function openForm(title, fields, buttonText, onSubmit) {
   const titleId = 'op-title-' + crypto.randomUUID()
   dialog.setAttribute('aria-labelledby', titleId)
   dialog.innerHTML = `<form><div class="op-dialog-head"><h2 id="${titleId}" class="section-title">${title}</h2>
-    <button type="button" class="op-x" data-dismiss aria-label="Close dialog">×</button></div>
+    <button type="button" class="op-x" data-dismiss aria-label="Cerrar diálogo">×</button></div>
     <div class="op-fields">${fields}</div><p class="op-error" role="alert" hidden></p>
-    <div class="op-dialog-footer"><button type="button" data-dismiss class="secondary-btn">Cancel</button>
+    <div class="op-dialog-footer"><button type="button" data-dismiss class="secondary-btn">Cancelar</button>
     <button type="submit" class="primary-btn">${buttonText}</button></div></form>`
   document.body.append(dialog)
   for (const button of dialog.querySelectorAll('[data-dismiss]')) button.onclick = () => dialog.close()
@@ -47,13 +47,13 @@ export function openForm(title, fields, buttonText, onSubmit) {
       const saved = await onSubmit(new FormData(form))
       if (saved === false) {
         stale = true
-        message.textContent = 'Close this form and reopen the latest record before trying again.'
+        message.textContent = 'Cierra este formulario y vuelve a abrir el registro más reciente antes de intentarlo de nuevo.'
         message.hidden = false
         return
       }
       dialog.close()
     } catch (error) {
-      message.textContent = error.message || 'Could not save these changes. Please try again.'
+      message.textContent = error.message || 'No se pudieron guardar los cambios. Inténtalo de nuevo.'
       message.hidden = false
     } finally {
       saving = false

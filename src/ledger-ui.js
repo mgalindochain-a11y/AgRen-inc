@@ -18,7 +18,7 @@ export function panel(title, bodyHtml, actionsHtml = '') {
   return `<section class="panel lg-panel"><header><h3>${escape(title)}</h3><div class="lg-tools">${actionsHtml}</div></header>${bodyHtml}</section>`
 }
 
-export function table(headers, rows, emptyText = 'No records yet.') {
+export function table(headers, rows, emptyText = 'Aún no hay registros.') {
   if (!rows.length) return `<p class="lg-empty">${escape(emptyText)}</p>`
   return `<div class="lg-table-wrap"><table class="lg-table"><thead><tr>${headers.map(label => `<th scope="col">${escape(label)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(row => `<tr>${row.map(value => `<td>${escape(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`

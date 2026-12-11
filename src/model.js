@@ -16,16 +16,24 @@ export const defaultAssumptions = Object.freeze({
 });
 
 export const assumptionFields = [
-  { key: 'hens', label: 'Laying hens', unit: 'hens', min: 0, max: 100000, step: 1 },
-  { key: 'layRate', label: 'Daily laying rate', unit: '%', min: 0, max: 100, step: 0.1 },
-  { key: 'eggPrice', label: 'Egg price', unit: 'MXN/dozen', min: 0, max: 10000, step: 0.01 },
-  { key: 'feedKgPerHenDay', label: 'Daily feed per hen', unit: 'kg/hen', min: 0, max: 1, step: 0.001 },
-  { key: 'feedPrice', label: 'Feed price', unit: 'MXN/kg', min: 0, max: 1000, step: 0.01 },
-  { key: 'cropYieldKg', label: 'Annual crop harvest', unit: 'kg/year', min: 0, max: 1000000, step: 1 },
-  { key: 'cropPrice', label: 'Average crop price', unit: 'MXN/kg', min: 0, max: 10000, step: 0.01 },
-  { key: 'cropCostPerKg', label: 'Crop growing cost', unit: 'MXN/kg', min: 0, max: 10000, step: 0.01 },
-  { key: 'monthlyOverhead', label: 'Monthly overhead', unit: 'MXN/month', min: 0, max: 10000000, step: 1 },
+  { key: 'hens', label: 'Gallinas ponedoras', unit: 'gallinas', min: 0, max: 100000, step: 1 },
+  { key: 'layRate', label: 'Postura diaria', unit: '%', min: 0, max: 100, step: 0.1 },
+  { key: 'eggPrice', label: 'Precio del huevo', unit: 'MXN/docena', min: 0, max: 10000, step: 0.01 },
+  { key: 'feedKgPerHenDay', label: 'Alimento diario por gallina', unit: 'kg/gallina', min: 0, max: 1, step: 0.001 },
+  { key: 'feedPrice', label: 'Precio del alimento', unit: 'MXN/kg', min: 0, max: 1000, step: 0.01 },
+  { key: 'cropYieldKg', label: 'Cosecha anual de cultivos', unit: 'kg/año', min: 0, max: 1000000, step: 1 },
+  { key: 'cropPrice', label: 'Precio promedio de cultivos', unit: 'MXN/kg', min: 0, max: 10000, step: 0.01 },
+  { key: 'cropCostPerKg', label: 'Costo de producción de cultivos', unit: 'MXN/kg', min: 0, max: 10000, step: 0.01 },
+  { key: 'monthlyOverhead', label: 'Gastos fijos mensuales', unit: 'MXN/mes', min: 0, max: 10000000, step: 1 },
 ];
+
+// Display text for each scenario. `scenarios` below feeds the Calculus definition hash,
+// so its English labels stay as they are and the interface reads this table instead.
+export const scenarioText = {
+  downside: { label: 'Pesimista', description: '15% menos huevos y cultivos, y 10% más en el precio del alimento.' },
+  base: { label: 'Base', description: 'Los rendimientos y precios siguen tus supuestos de planeación.' },
+  upside: { label: 'Optimista', description: '10% más huevos y cultivos, y 5% menos en el precio del alimento.' },
+}
 
 export const scenarios = {
   downside: {
@@ -51,10 +59,10 @@ const cropPlan = {
 
 export function validateAssumptions(overrides = {}) {
   if (!overrides || typeof overrides !== 'object' || Array.isArray(overrides)) {
-    throw new RangeError('Planning assumptions must be an object.');
+    throw new RangeError('Los supuestos de planeación deben ser un objeto.');
   }
   for (const key of Object.keys(overrides)) {
-    if (!Object.hasOwn(defaultAssumptions, key)) throw new RangeError('Unknown assumption: ' + key);
+    if (!Object.hasOwn(defaultAssumptions, key)) throw new RangeError('Supuesto desconocido: ' + key);
   }
   const assumptions = { ...defaultAssumptions, ...overrides };
   for (const { key, label, min, max, step } of assumptionFields) {
@@ -62,7 +70,7 @@ export function validateAssumptions(overrides = {}) {
     const increment = value / step;
     if (!Number.isFinite(value) || value < min || value > max ||
         Math.abs(increment - Math.round(increment)) > 1e-7) {
-      throw new RangeError(label + ' must be between ' + min + ' and ' + max + ' in steps of ' + step + '.');
+      throw new RangeError(label + ' debe estar entre ' + min + ' y ' + max + ', en incrementos de ' + step + '.');
     }
     assumptions[key] = Number(value.toFixed(Math.round(-Math.log10(step))));
   }
@@ -86,9 +94,9 @@ function cropCalendar(annualKg, plan) {
 
 export function forecast(overrides = {}, scenario = 'base', startMonth = '2027-01') {
   const assumptions = validateAssumptions(overrides);
-  if (!Object.hasOwn(scenarios, scenario)) throw new RangeError('Unknown forecast scenario.');
+  if (!Object.hasOwn(scenarios, scenario)) throw new RangeError('Escenario de proyección desconocido.');
   if (typeof startMonth !== 'string' || !/^(?:19\d{2}|[2-9]\d{3})-(0[1-9]|1[0-2])$/.test(startMonth) ||
-      startMonth > '9999-01') throw new RangeError('Use a start month between 1900-01 and 9999-01.');
+      startMonth > '9999-01') throw new RangeError('Usa un mes de inicio entre 1900-01 y 9999-01.');
   const [startYear, startNumber] = startMonth.split('-').map(Number);
   const { yieldFactor, feedPriceFactor } = scenarios[scenario];
   const annualHarvest = rounded(assumptions.cropYieldKg * yieldFactor);

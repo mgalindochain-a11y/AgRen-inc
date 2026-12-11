@@ -1,0 +1,1380 @@
+[
+ {
+  "id": "egg_mobile_layers",
+  "name": "Gallinas ponedoras en egg mobile (3 x 400)",
+  "products": [
+   {
+    "name": "Huevo fresco",
+    "unit": "huevo"
+   },
+   {
+    "name": "Gallina de desecho",
+    "unit": "ave"
+   },
+   {
+    "name": "Gallinaza / cama profunda",
+    "unit": "m3"
+   }
+  ],
+  "season_months": [
+   0.85,
+   0.85,
+   0.95,
+   1,
+   1,
+   1,
+   0.95,
+   0.95,
+   0.95,
+   0.95,
+   0.9,
+   0.85
+  ],
+  "variable_costs": [
+   {
+    "item": "Alimento peletizado (53,108 kg/año por 1,200 gallinas)",
+    "amount": 33989,
+    "unit": "EUR/año, 1200 gallinas",
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "Pollonas de reposicion (7.50 EUR c/u)",
+    "amount": 9000,
+    "unit": "EUR/año, 1200 gallinas",
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "Conchilla de ostra",
+    "amount": 335,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "Cartones de huevo",
+    "amount": 1529,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "Cama invernal",
+    "amount": 1095,
+    "unit": "EUR/año (probablemente no aplica sin invernada)",
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "Verduras de entretenimiento",
+    "amount": 991,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "Precio alimento de postura en MXN",
+    "amount": 10,
+    "unit": "MXN/kg",
+    "source": "EST supuesto, validar con cotizacion"
+   },
+   {
+    "item": "Reduccion de alimento por larva BSF",
+    "amount": -0.15,
+    "unit": "fraccion del alimento",
+    "source": "DATO DE LA GRANJA (contexto), no verificado"
+   }
+  ],
+  "fixed_costs": [
+   {
+    "item": "Publicidad",
+    "amount": 4000,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "Inspecciones",
+    "amount": 210,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "Electricidad",
+    "amount": 456,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.385"
+   }
+  ],
+  "capex": [
+   {
+    "item": "3 egg mobiles",
+    "amount": 6000,
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "Egg packery",
+    "amount": 1800,
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "8 mallas avicolas",
+    "amount": 1280,
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "4 electrificadores",
+    "amount": 1120,
+    "source": "DOC ebook p.385"
+   },
+   {
+    "item": "Mangueras de gas, plomeria, cajas",
+    "amount": 1600,
+    "source": "DOC ebook p.385 (800+200+600)"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": 19200,
+    "source": "EST: 3 mobiles x 400 m2 x (30 d descanso/2 d + 1); casi toda la granja, compartida en el tiempo con ovejas y broilers"
+   },
+   "labour_hours_week": {
+    "value": 31.6,
+    "source": "DOC ebook p.385: 1,645 h/año incl. packery"
+   },
+   "water_l_day": {
+    "value": 300,
+    "source": "DOC ebook p.125: 0.2-0.3 L/gallina/dia x 1,200 (rango 240-360)"
+   }
+  },
+  "links": [
+   "Estiercol -> pasto y camas de huerta",
+   "Larva BSF -> alimento (-15%)",
+   "Huevo grado C -> cerdos",
+   "Gallina de desecho -> unidad spent_hens_dressed",
+   "Sigue a las ovejas en la rotacion",
+   "Cama profunda -> compost_frass"
+  ],
+  "risks": [
+   "Humedad jul-oct (enfermedad)",
+   "Depredadores aereos",
+   "Aplastamiento si el nido se deja cerrado (DOC ebook p.602)",
+   "Precio del alimento (66% del costo operativo, ebook p.385)",
+   "Mortalidad 1%/mes",
+   "Normativa sanitaria mexicana no investigada",
+   "Saturacion de la membresia",
+   "Sobrecarga de pasto: retorno ~33 dias en 2 ha"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "pastured_broilers",
+  "name": "Broilers en corral movil (9 corrales x 50)",
+  "products": [
+   {
+    "name": "Pollo entero faenado",
+    "unit": "kg"
+   },
+   {
+    "name": "Menudencias (corazon, higado)",
+    "unit": "kg"
+   },
+   {
+    "name": "Pollinaza",
+    "unit": "m3"
+   }
+  ],
+  "season_months": [
+   0.7,
+   0.5,
+   0.5,
+   0.5,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1
+  ],
+  "variable_costs": [
+   {
+    "item": "Pollitos (0.60 EUR c/u)",
+    "amount": 2050,
+    "unit": "EUR/año, escala libro 3,150 aves",
+    "source": "DOC ebook p.323"
+   },
+   {
+    "item": "Alimento arrancador organico",
+    "amount": 8240,
+    "unit": "EUR/año, escala libro 3,150 aves",
+    "source": "DOC ebook p.323"
+   },
+   {
+    "item": "Grano",
+    "amount": 4660,
+    "unit": "EUR/año, escala libro 3,150 aves",
+    "source": "DOC ebook p.323"
+   },
+   {
+    "item": "Bolsas termoencogibles",
+    "amount": 563,
+    "unit": "EUR/año, escala libro 3,150 aves",
+    "source": "DOC ebook p.323"
+   },
+   {
+    "item": "Combustible",
+    "amount": 683,
+    "unit": "EUR/año, escala libro 3,150 aves",
+    "source": "DOC ebook p.323 (480+203)"
+   },
+   {
+    "item": "Alimento por ave (3.9 kg arrancador + 5.8 kg grano)",
+    "amount": 9.7,
+    "unit": "kg/ave",
+    "source": "DOC ebook p.323"
+   },
+   {
+    "item": "Peso faenado promedio",
+    "amount": 2.23,
+    "unit": "kg/ave",
+    "source": "DOC ebook p.323"
+   },
+   {
+    "item": "Mortalidad plan libro / meta libro",
+    "amount": 0.1,
+    "unit": "fraccion (meta 0.03-0.05; granja asume 0.05)",
+    "source": "DOC ebook p.323; granja"
+   }
+  ],
+  "fixed_costs": [
+   {
+    "item": "Publicidad",
+    "amount": 4000,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.323"
+   },
+   {
+    "item": "Inspecciones",
+    "amount": 340,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.323"
+   },
+   {
+    "item": "Electricidad brooder",
+    "amount": 204,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.323"
+   }
+  ],
+  "capex": [
+   {
+    "item": "Matadero (libro)",
+    "amount": 15000,
+    "source": "DOC ebook p.323; aplicabilidad en Mexico no verificada"
+   },
+   {
+    "item": "14 corrales (libro)",
+    "amount": 3920,
+    "source": "DOC ebook p.323"
+   },
+   {
+    "item": "Corral nuevo, por pieza",
+    "amount": 280,
+    "source": "DOC ebook-RFB p.15 (EUR)"
+   },
+   {
+    "item": "Brooder",
+    "amount": 1400,
+    "source": "DOC ebook p.323"
+   },
+   {
+    "item": "Cajas, jaulas, bebederos, lineas de agua, remolque IBC",
+    "amount": 3680,
+    "source": "DOC ebook p.323 (1200+600+350+1400+120)"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": 6500,
+    "source": "EST: 9 corrales x 12 m2 x 60 d de descanso; libro: 2.5 ha sin repetir terreno (ebook p.323)"
+   },
+   "labour_hours_week": {
+    "value": 16,
+    "source": "EST: 948 h/3,150 aves (ebook p.323) x ~2,700 aves/año / 52"
+   },
+   "water_l_day": {
+    "value": 100,
+    "source": "EST: ~450 aves x ~0.2 L (ebook p.125 pollo adulto 0.2-0.3 L)"
+   }
+  },
+  "links": [
+   "Sigue a ovejas",
+   "Pollinaza -> camas de huerta",
+   "Vísceras -> cerdos/BSF",
+   "Comparte matadero con spent_hens_dressed"
+  ],
+  "risks": [
+   "Ascitis a altitud",
+   "Viento/tormenta con corral mal orientado (perdida 40% de un corral, RFB p.15)",
+   "Calor y humedad",
+   "Sin pollitos ago-sep",
+   "Precio del pollito y alimento",
+   "Cuello de botella de matanza/sanidad"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "pigs_waste_fed",
+  "name": "Cerdos alimentados con residuos",
+  "products": [
+   {
+    "name": "Cerdo en canal / cortes",
+    "unit": "kg"
+   },
+   {
+    "name": "Cerdo vivo",
+    "unit": "cabeza"
+   }
+  ],
+  "season_months": [
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   0.8
+  ],
+  "variable_costs": [
+   {
+    "item": "Alimento de engorda (libro, grano)",
+    "amount": 12554,
+    "unit": "EUR/año, escala libro 54 engordas",
+    "source": "DOC ebook p.303; hoja inconsistente"
+   },
+   {
+    "item": "Veterinario",
+    "amount": 629,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.303"
+   },
+   {
+    "item": "Sacrificio y empaque (libro)",
+    "amount": 9180,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.303"
+   }
+  ],
+  "fixed_costs": [
+   {
+    "item": "Publicidad",
+    "amount": 500,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.303"
+   }
+  ],
+  "capex": [
+   {
+    "item": "Remolque",
+    "amount": 3000,
+    "source": "DOC ebook p.303"
+   },
+   {
+    "item": "Cercado",
+    "amount": 8000,
+    "source": "DOC ebook p.303"
+   },
+   {
+    "item": "Pie de cria",
+    "amount": 1000,
+    "source": "DOC ebook p.303"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": null,
+    "source": "libro 6 ha para 54 engordas; no aplica; sin datos de AgRen"
+   },
+   "labour_hours_week": {
+    "value": null,
+    "source": "libro 630 h/año (ebook p.303) a otra escala"
+   },
+   "water_l_day": {
+    "value": 12.5,
+    "source": "DOC ebook p.125: 10-15 L/cerdo/dia (por cabeza)"
+   }
+  },
+  "links": [
+   "Residuos de huerta/cocina -> cerdos",
+   "Huevo grado C -> cerdos",
+   "Estiercol -> compost"
+  ],
+  "risks": [
+   "Normativa de alimentar con residuos (no investigada)",
+   "Sanitarios (peste porcina)",
+   "Olores",
+   "Numero de cabezas desconocido"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "sheep_grazing",
+  "name": "Ovejas (3) pastoreando delante de aves",
+  "products": [
+   {
+    "name": "Cordero",
+    "unit": "kg"
+   },
+   {
+    "name": "Servicio de pastoreo/descanso de pasto",
+    "unit": "ha"
+   }
+  ],
+  "season_months": [
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.7,
+   0.5
+  ],
+  "variable_costs": [
+   {
+    "item": "Sacrificio y empaque (libro: 12,800 EUR por 500 corderos)",
+    "amount": 12800,
+    "unit": "EUR/año, 500 corderos",
+    "source": "DOC ebook p.467"
+   }
+  ],
+  "fixed_costs": [],
+  "capex": [
+   {
+    "item": "Cerco, bebederos (libro a 292 cabezas)",
+    "amount": null,
+    "source": "sin cifra para 3 cabezas"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": 5600,
+    "source": "EST: 55 ha/292 cabezas (ebook p.467) x 3; compartido con otras unidades"
+   },
+   "labour_hours_week": {
+    "value": 0.5,
+    "source": "EST: no escala linealmente; libro 954 h/año a 292 cabezas"
+   },
+   "water_l_day": {
+    "value": 12,
+    "source": "DOC ebook p.125: 4 L/oveja x 3"
+   }
+  },
+  "links": [
+   "Pasto -> gallinas y broilers detras",
+   "Estiercol -> larvas para gallinas"
+  ],
+  "risks": [
+   "Rebaño demasiado pequeno para generar ingreso",
+   "Parasitos",
+   "Perros/depredadores"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "vegetable_garden",
+  "name": "Huerta y invernadero (sin ingreso proyectado hoy)",
+  "products": [
+   {
+    "name": "Hortalizas variadas",
+    "unit": "kg"
+   },
+   {
+    "name": "Plantulas",
+    "unit": "charola"
+   }
+  ],
+  "season_months": [
+   0.5,
+   0.5,
+   0.7,
+   0.8,
+   0.8,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.8,
+   0.5
+  ],
+  "variable_costs": [
+   {
+    "item": "Semillas",
+    "amount": 1500,
+    "unit": "EUR/año, escala libro 1,850 m2",
+    "source": "DOC ebook p.505"
+   },
+   {
+    "item": "Sustrato",
+    "amount": 940,
+    "unit": "EUR/año, escala libro 1,850 m2",
+    "source": "DOC ebook p.505"
+   },
+   {
+    "item": "Composta (45 m3/año)",
+    "amount": 3000,
+    "unit": "EUR/año, escala libro 1,850 m2",
+    "source": "DOC ebook p.505"
+   },
+   {
+    "item": "Empaque",
+    "amount": 220,
+    "unit": "EUR/año, escala libro 1,850 m2",
+    "source": "DOC ebook p.505"
+   },
+   {
+    "item": "Reposicion de cubiertas y herramientas",
+    "amount": 1500,
+    "unit": "EUR/año, escala libro 1,850 m2",
+    "source": "DOC ebook p.505"
+   }
+  ],
+  "fixed_costs": [
+   {
+    "item": "Electricidad",
+    "amount": 480,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.505"
+   }
+  ],
+  "capex": [
+   {
+    "item": "2 tuneles",
+    "amount": 8000,
+    "source": "DOC ebook p.505"
+   },
+   {
+    "item": "Tuneles oruga",
+    "amount": 6500,
+    "source": "DOC ebook p.505"
+   },
+   {
+    "item": "Estanque",
+    "amount": 6000,
+    "source": "DOC ebook p.505"
+   },
+   {
+    "item": "Herramientas",
+    "amount": 2500,
+    "source": "DOC ebook p.505"
+   },
+   {
+    "item": "Enfriador",
+    "amount": 1500,
+    "source": "DOC ebook p.505"
+   },
+   {
+    "item": "Otros (invernadero lean-to, cubiertas, riego, cerco, lavado)",
+    "amount": 3900,
+    "source": "DOC ebook p.505"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": 1850,
+    "source": "DOC ebook p.505: 1,500 m2 camas + 350 m2 tuneles (escala libro; la huerta de AgRen no medida)"
+   },
+   "labour_hours_week": {
+    "value": 41.9,
+    "source": "DOC ebook p.505: 2,180 h/año"
+   },
+   "water_l_day": {
+    "value": 7000,
+    "source": "EST: ~3-5 L/m2/dia en seca sobre 1,850 m2; sin cifra del libro"
+   }
+  },
+  "links": [
+   "Compost y cama profunda -> camas",
+   "Hojas/residuos -> cerdos y gallinas",
+   "Provee la caja para miembros"
+  ],
+  "risks": [
+   "Sequia (-35% en el libro, ebook p.603)",
+   "Plagas por humedad",
+   "Mano de obra intensiva",
+   "Riego insuficiente en nov-may"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "bsf_larvae",
+  "name": "Planta de larva de mosca soldado negra (BSF)",
+  "products": [
+   {
+    "name": "Larva fresca/seca",
+    "unit": "kg"
+   },
+   {
+    "name": "Frass",
+    "unit": "kg"
+   }
+  ],
+  "season_months": [
+   0.8,
+   0.8,
+   0.9,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.9,
+   0.8
+  ],
+  "variable_costs": [
+   {
+    "item": "Sustrato (residuos organicos)",
+    "amount": null,
+    "unit": "sin dato",
+    "source": "sin fuente"
+   }
+  ],
+  "fixed_costs": [],
+  "capex": [
+   {
+    "item": "Planta BSF",
+    "amount": null,
+    "source": "sin fuente"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": null,
+    "source": "sin fuente"
+   },
+   "labour_hours_week": {
+    "value": null,
+    "source": "sin fuente"
+   },
+   "water_l_day": {
+    "value": null,
+    "source": "sin fuente"
+   }
+  },
+  "links": [
+   "Larvas -> alimento de gallinas (-15% segun la granja)",
+   "Frass -> huerta",
+   "Residuos organicos -> sustrato"
+  ],
+  "risks": [
+   "Marco regulatorio mexicano no investigado (la UE lo prohibe, ebook p.388)",
+   "Temperatura en dic-feb",
+   "Inocuidad"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "veg_box_members",
+  "name": "Caja de hortalizas para miembros",
+  "products": [
+   {
+    "name": "Caja de hortalizas",
+    "unit": "caja"
+   }
+  ],
+  "season_months": [
+   0.5,
+   0.5,
+   0.7,
+   0.8,
+   0.8,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.8,
+   0.5
+  ],
+  "variable_costs": [
+   {
+    "item": "Empaque y reparto",
+    "amount": null,
+    "unit": "sin dato",
+    "source": "EST"
+   }
+  ],
+  "fixed_costs": [],
+  "capex": [
+   {
+    "item": "Estacion de lavado y empaque",
+    "amount": 500,
+    "source": "DOC ebook p.505 (EUR)"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": null,
+    "source": "usa vegetable_garden"
+   },
+   "labour_hours_week": {
+    "value": null,
+    "source": "sin dato; comparte con la huerta"
+   },
+   "water_l_day": {
+    "value": null,
+    "source": "incluido en huerta"
+   }
+  },
+  "links": [
+   "Depende de vegetable_garden",
+   "Usa el canal de membresia de huevos"
+  ],
+  "risks": [
+   "Variedad insuficiente en temporada de lluvias",
+   "El libro paso de CSA a REKO (ebook p.602)",
+   "Cobertura de costos"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "agrotourism_workshops",
+  "name": "Agroturismo y talleres",
+  "products": [
+   {
+    "name": "Visita guiada",
+    "unit": "persona"
+   },
+   {
+    "name": "Taller",
+    "unit": "persona"
+   }
+  ],
+  "season_months": [
+   0.7,
+   0.7,
+   0.9,
+   1,
+   0.9,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.9,
+   1,
+   0.7
+  ],
+  "variable_costs": [],
+  "fixed_costs": [],
+  "capex": [
+   {
+    "item": "Bano seco, area de recepcion",
+    "amount": null,
+    "source": "RFB p.603 muestra diseño; sin costo"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": null,
+    "source": "sin dato"
+   },
+   "labour_hours_week": {
+    "value": null,
+    "source": "sin dato"
+   },
+   "water_l_day": {
+    "value": null,
+    "source": "sin dato"
+   }
+  },
+  "links": [
+   "Vende productos de todas las unidades",
+   "Usa las unidades como demostracion"
+  ],
+  "risks": [
+   "Tiempo del operador",
+   "Seguridad y responsabilidad",
+   "Demanda no validada"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "compost_frass",
+  "name": "Composta y frass",
+  "products": [
+   {
+    "name": "Composta",
+    "unit": "m3"
+   },
+   {
+    "name": "Frass BSF",
+    "unit": "kg"
+   }
+  ],
+  "season_months": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "variable_costs": [],
+  "fixed_costs": [],
+  "capex": [
+   {
+    "item": "Cajones de composta",
+    "amount": null,
+    "source": "RFB p.401 diseño; sin costo"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": null,
+    "source": "sin dato"
+   },
+   "labour_hours_week": {
+    "value": null,
+    "source": "sin dato"
+   },
+   "water_l_day": {
+    "value": null,
+    "source": "sin dato"
+   }
+  },
+  "links": [
+   "Cama profunda y gallinaza -> composta",
+   "Composta -> huerta (45 m3/año, ebook p.505)",
+   "Frass -> huerta"
+  ],
+  "risks": [
+   "Precio de venta sin fuente",
+   "Patogenos (50 C por 5 dias, ebook p.404)"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "spent_hens_dressed",
+  "name": "Gallinas de desecho faenadas",
+  "products": [
+   {
+    "name": "Gallina faenada",
+    "unit": "kg"
+   },
+   {
+    "name": "Caldo/fondo",
+    "unit": "litro"
+   }
+  ],
+  "season_months": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.2,
+   0.2,
+   0.2,
+   0.2,
+   1,
+   1
+  ],
+  "variable_costs": [
+   {
+    "item": "Mano de obra de faena",
+    "amount": 0.15,
+    "unit": "h/ave",
+    "source": "DOC ebook p.362 (hoja de broilers)"
+   }
+  ],
+  "fixed_costs": [],
+  "capex": [
+   {
+    "item": "Comparte matadero con broilers",
+    "amount": 0,
+    "source": "DOC ebook p.323"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": 0,
+    "source": "sin tierra adicional"
+   },
+   "labour_hours_week": {
+    "value": 3,
+    "source": "EST: ~1,070 aves x 0.15 h + preparacion"
+   },
+   "water_l_day": {
+    "value": null,
+    "source": "sin dato"
+   }
+  },
+  "links": [
+   "Sale de egg_mobile_layers",
+   "Usa el matadero de pastured_broilers",
+   "Vísceras -> BSF/cerdos"
+  ],
+  "risks": [
+   "Menos de la mitad del peso de un broiler (ebook p.405)",
+   "Mercado limitado",
+   "Normativa de matanza"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "fourth_egg_mobile",
+  "name": "Cuarto egg mobile (+400 gallinas)",
+  "products": [
+   {
+    "name": "Huevo fresco",
+    "unit": "huevo"
+   }
+  ],
+  "season_months": [
+   0.85,
+   0.85,
+   0.95,
+   1,
+   1,
+   1,
+   0.95,
+   0.95,
+   0.95,
+   0.95,
+   0.9,
+   0.85
+  ],
+  "variable_costs": [
+   {
+    "item": "Alimento (1/3 del libro: ~17,700 kg)",
+    "amount": 11330,
+    "unit": "EUR/año",
+    "source": "EST: 33,989/3 (ebook p.385)"
+   },
+   {
+    "item": "Pollonas (1/3)",
+    "amount": 3000,
+    "unit": "EUR/año",
+    "source": "EST: 9,000/3 (ebook p.385)"
+   }
+  ],
+  "fixed_costs": [],
+  "capex": [
+   {
+    "item": "Egg mobile (<2,000 EUR objetivo de diseño)",
+    "amount": 2000,
+    "source": "DOC ebook p.393"
+   },
+   {
+    "item": "2 mallas + electrificador",
+    "amount": 600,
+    "source": "EST de ebook p.385"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": 6400,
+    "source": "EST: 400 m2 x (30/2+1)"
+   },
+   "labour_hours_week": {
+    "value": 10.5,
+    "source": "EST: 1/3 de 1,645 h/año (ebook p.385)"
+   },
+   "water_l_day": {
+    "value": 100,
+    "source": "DOC ebook p.125: 0.25 L x 400"
+   }
+  },
+  "links": [
+   "Mismos que egg_mobile_layers"
+  ],
+  "risks": [
+   "Falta de pasto en 2 ha",
+   "Demanda de membresia no verificada"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "rented_land_modules",
+  "name": "Replicar modulos en tierra rentada con opcion a compra",
+  "products": [
+   {
+    "name": "Huevo",
+    "unit": "huevo"
+   },
+   {
+    "name": "Pollo",
+    "unit": "kg"
+   }
+  ],
+  "season_months": [
+   0.85,
+   0.85,
+   0.95,
+   1,
+   1,
+   1,
+   0.95,
+   0.95,
+   0.95,
+   0.95,
+   0.9,
+   0.85
+  ],
+  "variable_costs": [
+   {
+    "item": "Renta de tierra",
+    "amount": null,
+    "unit": "MXN/año",
+    "source": "sin dato"
+   }
+  ],
+  "fixed_costs": [],
+  "capex": [
+   {
+    "item": "Egg mobile + mallas",
+    "amount": 2600,
+    "source": "DOC ebook p.393 + EST"
+   },
+   {
+    "item": "9 corrales de broilers",
+    "amount": 2520,
+    "source": "EST: 9 x 280 EUR (RFB p.15)"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": null,
+    "source": "sin dato"
+   },
+   "labour_hours_week": {
+    "value": null,
+    "source": "sin dato"
+   },
+   "water_l_day": {
+    "value": null,
+    "source": "sin dato"
+   }
+  },
+  "links": [
+   "Reusa capex movil",
+   "Compra a granel de alimento comun"
+  ],
+  "risks": [
+   "Control de calidad remoto",
+   "Contrato de renta",
+   "Capital y gestion"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "oyster_mushrooms",
+  "name": "Hongo ostra (interior)",
+  "products": [
+   {
+    "name": "Hongo ostra fresco",
+    "unit": "kg"
+   }
+  ],
+  "season_months": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "variable_costs": [
+   {
+    "item": "Consumibles",
+    "amount": 4821,
+    "unit": "EUR/año, escala libro 84 kg/semana",
+    "source": "DOC ebook p.275"
+   },
+   {
+    "item": "Electricidad",
+    "amount": 1293,
+    "unit": "EUR/año, escala libro",
+    "source": "DOC ebook p.275"
+   },
+   {
+    "item": "Costos de produccion",
+    "amount": 2000,
+    "unit": "EUR/año, escala libro",
+    "source": "DOC ebook p.275"
+   }
+  ],
+  "fixed_costs": [
+   {
+    "item": "Publicidad",
+    "amount": 400,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.275"
+   }
+  ],
+  "capex": [
+   {
+    "item": "Infraestructura (3 contenedores, incubacion, fructificacion, etc.)",
+    "amount": 16150,
+    "source": "DOC ebook p.275; el 'Investment NET' impreso (4,280) parece error"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": 70,
+    "source": "EST: 3 contenedores de ~9 x 2.6 m (ebook p.275)"
+   },
+   "labour_hours_week": {
+    "value": 41.8,
+    "source": "DOC ebook p.275: 2,175 h/año"
+   },
+   "water_l_day": {
+    "value": null,
+    "source": "sin dato util"
+   }
+  },
+  "links": [
+   "Paja de avena local -> sustrato",
+   "Sustrato gastado -> compost",
+   "Hongo -> miembros"
+  ],
+  "risks": [
+   "Mercado no validado",
+   "Control ambiental",
+   "Mano de obra alta"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "microgreens",
+  "name": "Microgreens",
+  "products": [
+   {
+    "name": "Microgreens",
+    "unit": "kg"
+   }
+  ],
+  "season_months": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "variable_costs": [
+   {
+    "item": "Composta y electricidad",
+    "amount": 9084,
+    "unit": "EUR/año, escala libro 28 m2",
+    "source": "DOC ebook p.587"
+   }
+  ],
+  "fixed_costs": [
+   {
+    "item": "Publicidad",
+    "amount": 3500,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.587"
+   }
+  ],
+  "capex": [
+   {
+    "item": "Invernadero, charolas, luces, deshumidificador, cosechadora",
+    "amount": 4280,
+    "source": "DOC ebook p.587"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": 28,
+    "source": "DOC ebook p.587"
+   },
+   "labour_hours_week": {
+    "value": 13.9,
+    "source": "DOC ebook p.587: 722 h/año"
+   },
+   "water_l_day": {
+    "value": null,
+    "source": "sin dato"
+   }
+  },
+  "links": [
+   "Charolas gastadas -> gallinas (ebook p.406)"
+  ],
+  "risks": [
+   "Sin cliente probado",
+   "Merma 15%"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "turkeys_christmas",
+  "name": "Pavos pastoreados (Navidad)",
+  "products": [
+   {
+    "name": "Pavo entero",
+    "unit": "kg"
+   }
+  ],
+  "season_months": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.3,
+   1
+  ],
+  "variable_costs": [
+   {
+    "item": "Pollos (poult, 11 EUR c/u)",
+    "amount": 13695,
+    "unit": "EUR/año, escala libro 1,245 aves",
+    "source": "DOC ebook p.367"
+   },
+   {
+    "item": "Alimento",
+    "amount": 9711,
+    "unit": "EUR/año, escala libro",
+    "source": "DOC ebook p.367"
+   },
+   {
+    "item": "Publicidad",
+    "amount": 3000,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.367"
+   }
+  ],
+  "fixed_costs": [],
+  "capex": [
+   {
+    "item": "Matadero (libro)",
+    "amount": 11000,
+    "source": "DOC ebook p.367"
+   },
+   {
+    "item": "Remolques, cercas, bebederos, mangueras",
+    "amount": 6180,
+    "source": "DOC ebook p.367"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": 25000,
+    "source": "DOC ebook p.367: 2.5 ha de recuperacion para 1,245 aves; escala distinta"
+   },
+   "labour_hours_week": {
+    "value": 10.7,
+    "source": "DOC ebook p.367: 556 h/año"
+   },
+   "water_l_day": {
+    "value": null,
+    "source": "ebook p.125: 0.5-0.8 L/ave"
+   }
+  },
+  "links": [
+   "Usa el matadero"
+  ],
+  "risks": [
+   "Conflicto con regla de no pollitos ago-sep",
+   "Demanda estacional"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "silvopasture_berries",
+  "name": "Silvopastura / frutales y berries",
+  "products": [
+   {
+    "name": "Fruta",
+    "unit": "kg"
+   }
+  ],
+  "season_months": [
+   0,
+   0,
+   0.3,
+   0.5,
+   0.8,
+   1,
+   1,
+   0.8,
+   0.5,
+   0.3,
+   0,
+   0
+  ],
+  "variable_costs": [
+   {
+    "item": "Costos operativos a madurez",
+    "amount": 9910,
+    "unit": "EUR/año",
+    "source": "DOC ebook p.245"
+   }
+  ],
+  "fixed_costs": [],
+  "capex": [
+   {
+    "item": "Arboles, berries, cerco, equipo",
+    "amount": 24831,
+    "source": "DOC ebook p.245"
+   }
+  ],
+  "resources": {
+   "land_m2": {
+    "value": 16000,
+    "source": "DOC ebook p.245: 1.6-2.2 ha"
+   },
+   "labour_hours_week": {
+    "value": 21.3,
+    "source": "DOC ebook p.245: 1,110 h/año"
+   },
+   "water_l_day": {
+    "value": null,
+    "source": "sin dato"
+   }
+  },
+  "links": [
+   "Pasto entre filas",
+   "Composta -> arboles"
+  ],
+  "risks": [
+   "Retorno de varios años vs renta de 6",
+   "Mal ajuste a 2 ha"
+  ],
+  "confidence": "low"
+ }
+]

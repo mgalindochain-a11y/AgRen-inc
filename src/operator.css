@@ -1,0 +1,33 @@
+.ot-controls { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+.ot-page .op-mini { display:flex; flex-direction:column; gap:3px; font-size:11px; font-weight:600; color:var(--muted); min-width:0; }
+.ot-page input, .ot-page select { font:400 14px 'DM Sans',sans-serif; color:#24301f; background:#fff; border:1px solid #d6d9cb; border-radius:6px; padding:7px 9px; min-width:0; width:100%; box-sizing:border-box; }
+.ot-page input:focus-visible, .ot-page select:focus-visible { outline:2px solid #7f9c74; border-color:#7f9c74; }
+.ot-notice { background:#eef1e7; border-radius:6px; padding:8px 12px; font-size:13px; margin:0 0 12px; }
+.ot-stats { margin-bottom:6px; }
+.ot-title { display:flex; align-items:center; gap:7px; font:650 11px/1.3 'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:.13em; color:#5c6b55; margin:24px 0 10px; }
+.ot-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+.ot-card { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:14px; min-width:0; }
+.ot-card > header { display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin:0 0 8px; }
+.ot-card h3 { font:400 20px/1.2 var(--serif); letter-spacing:-.02em; margin:0; }
+.ot-card > header span, .ot-card.is-waiting p { font-size:12px; color:var(--muted); margin:4px 0 0; }
+.ot-card.is-waiting { background:#f7f7f1; }
+.ot-totals { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 8px; }
+.ot-totals dt { font-size:10.5px; color:var(--muted); }
+.ot-totals dd { margin:0; font:400 19px/1.2 var(--serif); }
+.ot-list { list-style:none; padding:0; margin:0 0 10px; font-size:12.5px; display:grid; gap:3px; border-left:2px solid #e4e7dc; padding-left:8px; }
+.ot-form { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin-top:8px; }
+.ot-form .op-mini { flex:1 1 90px; }
+.ot-form .ot-grow, .ot-task .ot-grow { flex:3 1 180px; }
+.ot-form button { flex:0 0 auto; }
+.ot-secondary { padding-top:8px; border-top:1px dashed #e4e7dc; }
+.ot-error { color:#7d3f27; background:#f8ece6; border-radius:6px; padding:6px 9px; font-size:12.5px; margin:6px 0 0; }
+.ot-empty { color:var(--muted); font-size:13px; margin:0 0 6px; }
+.ot-tasks { list-style:none; padding:0; margin:0 0 12px; display:grid; gap:8px; }
+.ot-tasks li { border:1px solid #e4e7dc; border-radius:8px; padding:8px 10px; }
+.ot-tasks li.is-done { background:#f1f5ec; }
+.ot-tasks li.is-skipped { opacity:.65; }
+.ot-task { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; }
+.ot-task .op-mini { flex:0 1 90px; }
+.ot-task-title { flex:2 1 200px; display:flex; flex-direction:column; }
+.ot-task-title small { color:var(--muted); font-size:12px; }
+@media (max-width:700px) { .ot-grid { grid-template-columns:1fr; } .ot-form button, .ot-task button { flex:1 1 100%; } }

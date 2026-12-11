@@ -17,7 +17,7 @@ def test_overview_switches_from_sample_to_actuals_without_combining_them(tmp_pat
     data = overview_records({"date": day})
     assert data["demo"] is False
     assert [(row["product"], row["location"], row["quantity"], row["origin"]) for row in data["logs"]] == [
-        ("Tomatoes", "Cama 01", 12.5, "ledger"), ("Eggs", "North", 17, "ledger"),
+        ("Tomatoes", "Cama 01", 12.5, "ledger"), ("Huevos", "North", 17, "ledger"),
     ]
     # A window with no real observations must not fall back to fictional production.
     assert overview_records({"date": "2027-12-10"})["logs"] == []
